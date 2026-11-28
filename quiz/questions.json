@@ -155,7 +155,7 @@
     "lesson": "navigation",
     "type": "single-choice",
     "prompt": "What is the job of DNS during a page load?",
-    "explanation": "DNS (Domain Name System) translates a hostname like shop.example.com into the IP address the browser actually connects to. If it isn't cached, that lookup costs a round trip.",
+    "explanation": "DNS turns a name such as cornercafe.example into the IP address the browser connects to. If the answer is not cached, the lookup costs about one round trip.",
     "options": [
       {
         "id": "a",
@@ -182,7 +182,7 @@
     "lesson": "navigation",
     "type": "ordering",
     "prompt": "Order these steps of a first HTTPS request, from earliest to latest.",
-    "explanation": "The browser must resolve the name, open a TCP connection, negotiate TLS, send the request, and then wait for the first byte. Each handshake costs a round trip.",
+    "explanation": "The browser resolves the name, opens a TCP connection, sets up TLS, sends the request and then waits for the first byte. Each step must finish before the next starts.",
     "answer": [
       "dns",
       "tcp",
@@ -231,7 +231,7 @@
     "lesson": "navigation",
     "type": "multiple-choice",
     "prompt": "Which of these are part of TTFB? Select all that apply.",
-    "explanation": "TTFB bundles redirects, DNS, TCP connect, TLS, server think time, and the first byte's travel. Downloading all images happens later and is not part of TTFB.",
+    "explanation": "TTFB adds up redirects, service worker startup, DNS, the connection and TLS, and the request until the first byte, which includes the server's work. Images download later, so they are not part of it.",
     "options": [
       {
         "id": "a",
@@ -262,7 +262,7 @@
     "lesson": "navigation",
     "type": "match-pair",
     "prompt": "Match each step to what it does.",
-    "explanation": "Each stage has a distinct job; the two handshakes each cost roughly one network round trip before your HTML can even be requested.",
+    "explanation": "Each step has its own job. TCP needs one round trip and TLS 1.3 one more before the HTML can even be requested.",
     "pairs": [
       {
         "left": "DNS lookup",
@@ -1272,7 +1272,7 @@
     "lesson": "lcp-resource-priority",
     "type": "single-choice",
     "prompt": "Why should you never add loading=\"lazy\" to the LCP image?",
-    "explanation": "loading=\"lazy\" defers an image until it's about to scroll into view. The LCP image is already in view and should load eagerly — lazy-loading it directly worsens LCP.",
+    "explanation": "loading=\"lazy\" makes the browser wait until layout shows the image is near the screen. The LCP image is already on screen, so that wait only adds resource load delay.",
     "options": [
       {
         "id": "a",
@@ -2859,8 +2859,8 @@
   },
   {
     "id": "loading-strategies-04",
-    "topic": "lcp",
-    "lesson": "lcp-resource-priority",
+    "topic": "resource-hints",
+    "lesson": "preconnect-and-preload",
     "type": "multiple-choice",
     "prompt": "Which are correct uses of hints and priorities? Select all that apply.",
     "explanation": "Precise hints help. Marking many resources high flattens the priority order and can delay the real LCP resource — the opposite of the goal.",
@@ -3841,24 +3841,24 @@
     "topic": "navigation",
     "lesson": "navigation",
     "type": "single-choice",
-    "prompt": "How many round trips (RTT) does the modern TLS 1.3 handshake require to negotiate cryptographic keys?",
-    "explanation": "TLS 1.3 requires only 1 RTT for key negotiation on initial connection, compared to 2 RTT for TLS 1.2.",
+    "prompt": "How many round trips does a full TLS 1.3 handshake need before the request can be sent?",
+    "explanation": "TLS 1.3 needs one round trip; TLS 1.2 needed two.",
     "options": [
       {
         "id": "a",
-        "text": "0 RTT on cold connection"
+        "text": "None"
       },
       {
         "id": "b",
-        "text": "1 RTT"
+        "text": "One"
       },
       {
         "id": "c",
-        "text": "2 RTT"
+        "text": "Two"
       },
       {
         "id": "d",
-        "text": "3 RTT"
+        "text": "Three"
       }
     ],
     "answer": "b"
@@ -3868,24 +3868,24 @@
     "topic": "navigation",
     "lesson": "navigation",
     "type": "single-choice",
-    "prompt": "What is the recommended maximum threshold for Time to First Byte (TTFB) according to web.dev guidance?",
-    "explanation": "Web.dev guidance recommends keeping TTFB under 0.8 seconds (800ms) at the 75th percentile.",
+    "prompt": "What is web.dev's rough guide for a good Time to First Byte (TTFB)?",
+    "explanation": "web.dev calls 0.8 seconds or less a rough guide for a good TTFB; above 1.8 seconds is poor. 2.5 seconds is the LCP threshold.",
     "options": [
       {
         "id": "a",
-        "text": "Under 200 ms"
+        "text": "200 ms or less"
       },
       {
         "id": "b",
-        "text": "Under 800 ms"
+        "text": "0.8 seconds or less"
       },
       {
         "id": "c",
-        "text": "Under 2.5 seconds"
+        "text": "2.5 seconds or less"
       },
       {
         "id": "d",
-        "text": "Under 5.0 seconds"
+        "text": "5 seconds or less"
       }
     ],
     "answer": "b"
@@ -3919,8 +3919,8 @@
   },
   {
     "id": "network-and-browsers-10",
-    "topic": "navigation",
-    "lesson": "navigation",
+    "topic": "resource-hints",
+    "lesson": "preconnect-and-preload",
     "type": "single-choice",
     "prompt": "Which HTML resource hint is best suited for resolving third-party domain IP addresses early with minimal overhead?",
     "explanation": "dns-prefetch performs DNS resolution in the background without opening or maintaining TCP sockets.",
@@ -4156,6 +4156,60 @@
       {
         "id": "d",
         "text": "Automatic elimination of all layout shifts"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "lcp-resource-priority-01",
+    "topic": "lcp",
+    "lesson": "lcp-resource-priority",
+    "type": "single-choice",
+    "prompt": "The café's hero photo moved from an <img> to a CSS background-image. Why does it now start downloading later?",
+    "explanation": "The browser learns about a CSS background only when it reads the stylesheet, so the image waits for styles.css to arrive. An <img> in the HTML is found while the HTML is read.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Background images are always downloaded at the lowest priority forever"
+      },
+      {
+        "id": "b",
+        "text": "The browser finds the image only after the stylesheet has downloaded"
+      },
+      {
+        "id": "c",
+        "text": "CSS images are larger than <img> images"
+      },
+      {
+        "id": "d",
+        "text": "Background images cannot be cached"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "lcp-resource-priority-02",
+    "topic": "lcp",
+    "lesson": "lcp-resource-priority",
+    "type": "single-choice",
+    "prompt": "Which statement about <link rel=\"preload\" as=\"image\"> is true?",
+    "explanation": "A preload is a mandatory fetch: the browser downloads the file even if the page never uses it. Use it for a late-discovered LCP image, not for many files.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The browser may ignore it if it is busy"
+      },
+      {
+        "id": "b",
+        "text": "The browser always downloads the file, so preload only what the page really needs early"
+      },
+      {
+        "id": "c",
+        "text": "It lazy-loads the image"
+      },
+      {
+        "id": "d",
+        "text": "It is needed for every <img> in the HTML"
       }
     ],
     "answer": "b"

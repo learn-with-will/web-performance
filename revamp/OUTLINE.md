@@ -19,7 +19,7 @@ _Every step between typing a URL and the first bytes of the page, and how to see
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 2.1 | **Navigation** | `navigation` | Concept | Every step from typing a URL to the first byte: cache, redirect, DNS, TCP, TLS, request, TTFB (stepped diagram). | `anatomy-of-a-navigation`, `dns-resolution`, `tcp-and-tls-handshakes`, `ttfb-and-first-byte` | ⬜ |
+| 2.1 | **Navigation** | `navigation` | Concept | Every step from typing a URL to the first byte: cache, redirect, DNS, TCP, TLS, request, TTFB (stepped diagram). | `anatomy-of-a-navigation`, `dns-resolution`, `tcp-and-tls-handshakes`, `ttfb-and-first-byte` | ✅ |
 | 2.2 | **The network waterfall** | `network-waterfall` | How-to | Recording the café page in the Network panel, reading the columns and the waterfall, spotting chains and slow requests. | `secondary-resources-waterfall`, `reading-the-waterfall`, `network-panel-columns`, `recording-network-traces`, `spotting-loading-bottlenecks` | ⬜ |
 
 ### 3. The critical rendering path
@@ -63,7 +63,7 @@ _Making the biggest thing on the screen appear sooner._
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
 | 6.1 | **The four phases of LCP** | `lcp-phases` | Concept | TTFB, load delay, load time, render delay; finding the LCP element; text LCP. | `identifying-the-lcp-element`, `the-four-phases-of-lcp`, `optimizing-text-lcp` | ⬜ |
-| 6.2 | **LCP resource priority** | `lcp-resource-priority` | How-to | Making the hero image start early: discoverable in HTML, `fetchpriority="high"`, preload when needed, never lazy-loading it. | `prioritizing-the-lcp-resource`, `fetchpriority-attribute`, `never-lazy-load-lcp` | ⬜ |
+| 6.2 | **LCP resource priority** | `lcp-resource-priority` | How-to | Making the hero image start early: discoverable in HTML, `fetchpriority="high"`, preload when needed, never lazy-loading it. | `prioritizing-the-lcp-resource`, `fetchpriority-attribute`, `never-lazy-load-lcp` | ✅ |
 
 ### 7. Images
 
