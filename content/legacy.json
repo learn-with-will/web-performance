@@ -4,11 +4,8 @@
     "slug": "why-web-performance-matters",
     "title": "Why Web Performance Matters",
     "lessons": [
-      "what-web-performance-means",
-      "perceived-performance",
-      "business-and-human-impact",
-      "rail-model",
-      "optimizing-for-real-users"
+      "web-performance",
+      "perceived-performance"
     ]
   },
   {
@@ -16,11 +13,8 @@
     "slug": "how-the-browser-loads-a-page",
     "title": "How the Browser Loads a Page",
     "lessons": [
-      "anatomy-of-a-navigation",
-      "dns-resolution",
-      "tcp-and-tls-handshakes",
-      "ttfb-and-first-byte",
-      "secondary-resources-waterfall"
+      "navigation",
+      "network-waterfall"
     ]
   },
   {
@@ -28,11 +22,9 @@
     "slug": "the-critical-rendering-path",
     "title": "The Critical Rendering Path",
     "lessons": [
-      "dom-construction",
-      "cssom-and-render-blocking-css",
-      "parser-blocking-javascript",
-      "render-tree-layout-paint",
-      "critical-path-metrics"
+      "dom-cssom-render-tree",
+      "render-blocking-css",
+      "script-loading"
     ]
   },
   {
@@ -40,11 +32,10 @@
     "slug": "core-web-vitals",
     "title": "Meet the Core Web Vitals",
     "lessons": [
-      "core-web-vitals-overview",
-      "largest-contentful-paint-metric",
-      "interaction-to-next-paint-metric",
-      "cumulative-layout-shift-metric",
-      "diagnostic-web-vitals"
+      "core-web-vitals",
+      "largest-contentful-paint",
+      "interaction-to-next-paint",
+      "cumulative-layout-shift"
     ]
   },
   {
@@ -52,10 +43,8 @@
     "slug": "lab-vs-field-data",
     "title": "Lab Data vs Field Data",
     "lessons": [
-      "lab-data-characteristics",
-      "field-data-and-rum",
-      "why-lab-and-field-differ",
-      "pagespeed-insights-analysis"
+      "lab-data-and-lighthouse",
+      "field-data"
     ]
   },
   {
@@ -63,10 +52,8 @@
     "slug": "measuring-with-lighthouse",
     "title": "Measuring with Lighthouse",
     "lessons": [
-      "running-lighthouse",
-      "lighthouse-score-weights",
-      "opportunities-vs-diagnostics",
-      "lighthouse-score-traps"
+      "lab-data-and-lighthouse",
+      "lighthouse-performance-score"
     ]
   },
   {
@@ -74,10 +61,7 @@
     "slug": "reading-the-network-panel",
     "title": "Reading the Network Panel",
     "lessons": [
-      "recording-network-traces",
-      "network-panel-columns",
-      "reading-the-waterfall",
-      "spotting-loading-bottlenecks"
+      "network-waterfall"
     ]
   },
   {
@@ -85,10 +69,8 @@
     "slug": "performance-budgets",
     "title": "Setting Goals and Performance Budgets",
     "lessons": [
-      "performance-budget-types",
-      "setting-realistic-targets",
-      "enforcing-budgets-in-ci",
-      "budget-governance-and-culture"
+      "performance-budgets",
+      "budgets-in-ci"
     ]
   },
   {
@@ -96,11 +78,8 @@
     "slug": "optimizing-lcp",
     "title": "Optimizing Largest Contentful Paint",
     "lessons": [
-      "identifying-the-lcp-element",
-      "the-four-phases-of-lcp",
-      "prioritizing-the-lcp-resource",
-      "never-lazy-load-lcp",
-      "optimizing-text-lcp"
+      "lcp-phases",
+      "lcp-resource-priority"
     ]
   },
   {
@@ -108,11 +87,9 @@
     "slug": "optimizing-cls",
     "title": "Optimizing Cumulative Layout Shift",
     "lessons": [
-      "anatomy-of-a-layout-shift",
-      "setting-explicit-image-dimensions",
-      "reserving-space-for-dynamic-content",
-      "preventing-font-layout-shifts",
-      "shift-free-css-animations"
+      "layout-shifts",
+      "dynamic-content-and-animations",
+      "fallback-fonts"
     ]
   },
   {
@@ -120,11 +97,9 @@
     "slug": "optimizing-inp",
     "title": "Optimizing Interaction to Next Paint",
     "lessons": [
-      "anatomy-of-an-interaction",
-      "reducing-input-delay",
-      "optimizing-event-handlers",
-      "yielding-to-the-main-thread",
-      "minimizing-presentation-delay"
+      "input-delay",
+      "event-handlers-and-presentation-delay",
+      "yielding"
     ]
   },
   {
@@ -132,11 +107,8 @@
     "slug": "image-optimization",
     "title": "Image Optimization",
     "lessons": [
-      "modern-image-formats",
-      "responsive-images-srcset-sizes",
-      "the-picture-element-art-direction",
-      "native-lazy-loading",
-      "image-decoding-and-compression"
+      "image-formats",
+      "responsive-images"
     ]
   },
   {
@@ -144,11 +116,8 @@
     "slug": "font-loading",
     "title": "Font Loading Strategy",
     "lessons": [
-      "shipping-woff2",
-      "font-display-strategies",
-      "preloading-critical-fonts",
-      "font-subsetting",
-      "font-fallback-metric-overrides"
+      "font-loading",
+      "fallback-fonts"
     ]
   },
   {
@@ -156,11 +125,9 @@
     "slug": "http-caching",
     "title": "HTTP Caching",
     "lessons": [
-      "cache-control-fundamentals",
-      "no-cache-versus-no-store",
-      "validation-with-etags",
-      "the-immutable-cache-pattern",
-      "html-caching-rules"
+      "cache-control",
+      "revalidation",
+      "caching-strategy"
     ]
   },
   {
@@ -168,10 +135,8 @@
     "slug": "compression-and-minification",
     "title": "Compression and Minification",
     "lessons": [
-      "build-time-minification",
-      "gzip-versus-brotli",
-      "static-versus-dynamic-compression",
-      "what-not-to-compress"
+      "bundle-size",
+      "compression"
     ]
   },
   {
@@ -179,11 +144,8 @@
     "slug": "render-blocking-resources",
     "title": "Eliminating Render-Blocking Resources",
     "lessons": [
-      "identifying-render-blockers",
-      "inlining-critical-css",
-      "async-non-critical-css",
-      "media-queries-for-stylesheets",
-      "defer-and-async-scripts"
+      "render-blocking-css",
+      "script-loading"
     ]
   },
   {
@@ -191,11 +153,9 @@
     "slug": "the-cost-of-javascript",
     "title": "The Real Cost of JavaScript",
     "lessons": [
-      "the-javascript-cost-model",
-      "auditing-bundle-dependencies",
-      "code-splitting-with-dynamic-import",
-      "tree-shaking-dead-code",
-      "removing-legacy-polyfills"
+      "javascript-cost",
+      "bundle-size",
+      "code-splitting"
     ]
   },
   {
@@ -203,11 +163,10 @@
     "slug": "reducing-main-thread-work",
     "title": "Reducing Main-Thread Work",
     "lessons": [
-      "the-single-threaded-event-loop",
-      "identifying-long-tasks",
-      "scheduling-with-scheduler-yield",
-      "offloading-to-web-workers",
-      "avoiding-layout-thrashing"
+      "event-loop-and-long-tasks",
+      "yielding",
+      "web-workers",
+      "event-handlers-and-presentation-delay"
     ]
   },
   {
@@ -215,11 +174,9 @@
     "slug": "resource-hints-and-priorities",
     "title": "Resource Hints and Priorities",
     "lessons": [
-      "connection-hints-dns-and-preconnect",
-      "preloading-critical-assets",
-      "fetchpriority-attribute",
-      "prefetch-and-speculation-rules",
-      "priority-budget-and-over-hinting"
+      "preconnect-and-preload",
+      "lcp-resource-priority",
+      "prefetch-and-speculation-rules"
     ]
   },
   {
@@ -227,10 +184,8 @@
     "slug": "http2-http3-and-cdns",
     "title": "HTTP/2, HTTP/3, and CDNs",
     "lessons": [
-      "http1-limitations-and-workarounds",
-      "http2-multiplexing",
-      "http3-and-quic",
-      "cdn-edge-caching"
+      "http2-and-http3",
+      "cdns"
     ]
   },
   {
@@ -238,11 +193,8 @@
     "slug": "rendering-strategies",
     "title": "Rendering Strategies",
     "lessons": [
-      "client-side-rendering",
-      "server-side-rendering",
-      "the-hydration-cost",
-      "static-site-generation",
-      "streaming-ssr-and-islands",
+      "csr-ssr-ssg",
+      "hydration",
       "choosing-a-rendering-strategy"
     ]
   },
@@ -251,11 +203,8 @@
     "slug": "service-workers-and-caching",
     "title": "Service Workers and the Cache API",
     "lessons": [
-      "service-worker-architecture",
       "service-worker-lifecycle",
-      "the-cache-api",
-      "runtime-caching-strategies",
-      "cache-versioning-and-cleanup"
+      "cache-api-and-caching-strategies"
     ]
   },
   {
@@ -263,11 +212,10 @@
     "slug": "monitoring-performance-in-production",
     "title": "Monitoring Performance in Production",
     "lessons": [
-      "rum-with-web-vitals-library",
-      "chrome-ux-report-crux",
-      "segmenting-field-data",
-      "debugging-with-attribution-data",
-      "preventing-performance-regressions"
+      "web-vitals-library",
+      "field-data",
+      "field-data-segments",
+      "budgets-in-ci"
     ]
   },
   {
@@ -275,11 +223,9 @@
     "slug": "performance-audit-capstone",
     "title": "Capstone: Auditing and Optimizing a Page",
     "lessons": [
-      "the-audit-workflow-overview",
-      "triage-by-user-impact",
-      "fixing-the-critical-path-in-practice",
-      "fixing-core-vitals-in-practice",
-      "verifying-and-measuring-gains"
+      "audit-workflow",
+      "project-faster-cafe-page",
+      "project-audit-report"
     ]
   }
 ]

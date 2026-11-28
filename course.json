@@ -3,7 +3,54 @@
   "id": "web-performance",
   "name": "Web Performance Learn",
   "subject": "Web Performance",
-  "description": "Learn web performance in five-minute bites: Core Web Vitals, critical rendering path, caching, asset optimization, JavaScript cost, and monitoring.",
+  "format": "guided",
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "blurb": "How a page loads, what \"fast\" means, and how to measure it.",
+      "level": "beginner"
+    },
+    {
+      "id": "optimizing",
+      "title": "Optimizing",
+      "blurb": "Fix loading, layout shifts and slow clicks on a real page, one cause at a time.",
+      "level": "intermediate"
+    },
+    {
+      "id": "delivery-and-scale",
+      "title": "Delivery and scale",
+      "blurb": "Caching, delivery, architecture and monitoring, picked as you need them.",
+      "level": "advanced"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "concept",
+      "label": "Concept",
+      "hint": "What something is and why it exists",
+      "tone": "violet"
+    },
+    {
+      "id": "task",
+      "label": "How-to",
+      "hint": "Steps to get one job done",
+      "tone": "emerald"
+    },
+    {
+      "id": "build",
+      "label": "Project",
+      "hint": "Put a chapter together in a small project",
+      "tone": "orange"
+    },
+    {
+      "id": "troubleshoot",
+      "label": "Fix it",
+      "hint": "A symptom, its cause and the fix",
+      "tone": "blue"
+    }
+  ],
+  "description": "Learn web performance step by step: how pages load, the Core Web Vitals, and how to measure and fix them, with quizzes and progress tracking.",
   "brand": {
     "color": "#0a7a44",
     "scale": {
@@ -31,24 +78,19 @@
     ]
   },
   "home": {
-    "badge": "Updated for Core Web Vitals & INP",
-    "headline": [
-      "Make web pages genuinely fast in ",
-      "five‑minute bites",
-      "."
-    ],
+    "badge": "Rebuilt as a clear path: from how a page loads to fixing Core Web Vitals",
     "searchExamples": [
       "LCP",
       "Cache-Control",
       "INP"
     ],
-    "featuredLesson": "what-web-performance-means",
+    "featuredLesson": "lcp-resource-priority",
     "featuredCode": {
       "lang": "html",
       "code": "<link rel=\"preload\" href=\"/hero.avif\" as=\"image\" fetchpriority=\"high\">\n<img src=\"/hero.avif\" alt=\"Hero\" width=\"1200\" height=\"600\">"
     },
     "quizPreview": {
-      "topic": "foundations",
+      "topic": "Core Web Vitals",
       "prompt": "Which metric officially replaced First Input Delay (FID) as a Core Web Vital in March 2024?",
       "options": [
         "Interaction to Next Paint (INP)",

@@ -1,74 +1,233 @@
 [
   {
-    "id": "foundations",
-    "title": "Performance Foundations",
-    "blurb": "Core definitions, the human and business impact of speed, perceived performance, and the RAIL model.",
-    "order": 1
+    "id": "web-performance",
+    "title": "Web performance",
+    "blurb": "What a fast page means for the people using it, and why it matters.",
+    "order": 1,
+    "track": "foundations",
+    "lessons": [
+      "web-performance",
+      "perceived-performance"
+    ]
   },
   {
-    "id": "network-and-browsers",
-    "title": "Networking & Browser Loading",
-    "blurb": "The journey from a URL to server bytes: DNS resolution, TCP and TLS handshakes, TTFB, and network waterfalls.",
-    "order": 2
+    "id": "navigation",
+    "title": "Navigation and the network",
+    "blurb": "Every step between typing a URL and the first bytes of the page, and how to see them.",
+    "order": 2,
+    "track": "foundations",
+    "lessons": [
+      "navigation",
+      "network-waterfall"
+    ]
   },
   {
     "id": "rendering-path",
-    "title": "The Critical Rendering Path",
-    "blurb": "How the browser constructs the DOM, CSSOM, and render tree to paint pixels, and eliminating render blockers.",
-    "order": 3
+    "title": "The critical rendering path",
+    "blurb": "How HTML, CSS and scripts become pixels, and what holds the first paint back.",
+    "order": 3,
+    "track": "foundations",
+    "lessons": [
+      "dom-cssom-render-tree",
+      "render-blocking-css",
+      "script-loading"
+    ]
   },
   {
     "id": "core-web-vitals",
-    "title": "Core Web Vitals & Metrics",
-    "blurb": "The three Core Web Vitals (LCP, INP, CLS), their exact thresholds, the 75th percentile, and diagnostic vitals.",
-    "order": 4
+    "title": "Core Web Vitals",
+    "blurb": "The three numbers Google uses to judge loading, stability and responsiveness.",
+    "order": 4,
+    "track": "foundations",
+    "lessons": [
+      "core-web-vitals",
+      "largest-contentful-paint",
+      "cumulative-layout-shift",
+      "interaction-to-next-paint"
+    ]
   },
   {
-    "id": "measurement-and-tooling",
-    "title": "Measurement & Lab Tooling",
-    "blurb": "Synthetic lab tests versus real-user field data, Lighthouse scoring, and Network panel request waterfalls.",
-    "order": 5
+    "id": "measurement",
+    "title": "Measurement",
+    "blurb": "Measuring a page in the lab with Lighthouse and in the field with real-user data.",
+    "order": 5,
+    "track": "foundations",
+    "lessons": [
+      "lab-data-and-lighthouse",
+      "lighthouse-performance-score",
+      "field-data",
+      "project-first-audit"
+    ]
   },
   {
-    "id": "optimizing-vitals",
-    "title": "Optimizing Core Web Vitals",
-    "blurb": "Targeted strategies to optimize LCP, eliminate layout shifts for CLS, and minimize main-thread delays for INP.",
-    "order": 6
+    "id": "lcp",
+    "title": "LCP optimization",
+    "blurb": "Making the biggest thing on the screen appear sooner.",
+    "order": 6,
+    "track": "optimizing",
+    "lessons": [
+      "lcp-phases",
+      "lcp-resource-priority"
+    ]
   },
   {
-    "id": "media-and-fonts",
-    "title": "Images & Web Fonts",
-    "blurb": "Modern image formats (AVIF, WebP), responsive markup, lazy loading, and web font optimization with WOFF2.",
-    "order": 7
+    "id": "images",
+    "title": "Images",
+    "blurb": "Picking the right image format and size for every screen.",
+    "order": 7,
+    "track": "optimizing",
+    "lessons": [
+      "image-formats",
+      "responsive-images"
+    ]
   },
   {
-    "id": "caching-and-compression",
-    "title": "Caching, Compression & Delivery",
-    "blurb": "HTTP caching headers, gzip/Brotli compression, HTTP/2 multiplexing, HTTP/3 QUIC, and edge CDNs.",
-    "order": 8
+    "id": "fonts",
+    "title": "Web fonts",
+    "blurb": "Loading web fonts quickly without making text jump.",
+    "order": 8,
+    "track": "optimizing",
+    "lessons": [
+      "font-loading",
+      "fallback-fonts"
+    ]
   },
   {
-    "id": "javascript-performance",
-    "title": "JavaScript & Main-Thread Execution",
-    "blurb": "The cost of JavaScript bytes, code splitting, tree shaking, long tasks, scheduler.yield(), and Web Workers.",
-    "order": 9
+    "id": "layout-stability",
+    "title": "Layout stability",
+    "blurb": "Stopping content from moving while people read and tap.",
+    "order": 9,
+    "track": "optimizing",
+    "lessons": [
+      "layout-shifts",
+      "dynamic-content-and-animations"
+    ]
   },
   {
-    "id": "loading-strategies",
-    "title": "Resource Hints & Service Workers",
-    "blurb": "Steering the browser with preconnect, preload, fetchpriority, and programmable caching with Service Workers.",
-    "order": 10
+    "id": "main-thread",
+    "title": "The main thread",
+    "blurb": "The single thread that runs your JavaScript, and how to keep it free.",
+    "order": 10,
+    "track": "optimizing",
+    "lessons": [
+      "event-loop-and-long-tasks",
+      "javascript-cost",
+      "yielding",
+      "web-workers"
+    ]
   },
   {
-    "id": "architecture-and-rendering",
-    "title": "Rendering Architectures",
-    "blurb": "Client-side rendering, server-side rendering, static generation, streaming, islands, and the hydration tax.",
-    "order": 11
+    "id": "interactions",
+    "title": "Interaction responsiveness",
+    "blurb": "Making clicks and taps show a result quickly.",
+    "order": 11,
+    "track": "optimizing",
+    "lessons": [
+      "input-delay",
+      "event-handlers-and-presentation-delay"
+    ]
   },
   {
-    "id": "monitoring-and-auditing",
-    "title": "Budgets, Monitoring & Auditing",
-    "blurb": "Performance budgets, CI automation, field monitoring with web-vitals, and end-to-end audit capstone.",
-    "order": 12
+    "id": "bundles",
+    "title": "JavaScript bundles",
+    "blurb": "Sending less JavaScript, and only when it is needed.",
+    "order": 12,
+    "track": "optimizing",
+    "lessons": [
+      "code-splitting",
+      "bundle-size",
+      "project-faster-cafe-page"
+    ]
+  },
+  {
+    "id": "http-caching",
+    "title": "HTTP caching",
+    "blurb": "Letting the browser reuse files instead of downloading them again.",
+    "order": 13,
+    "track": "delivery-and-scale",
+    "lessons": [
+      "cache-control",
+      "revalidation",
+      "caching-strategy"
+    ]
+  },
+  {
+    "id": "delivery",
+    "title": "Content delivery",
+    "blurb": "Compression, modern HTTP and CDNs: getting bytes to people faster.",
+    "order": 14,
+    "track": "delivery-and-scale",
+    "lessons": [
+      "compression",
+      "http2-and-http3",
+      "cdns"
+    ]
+  },
+  {
+    "id": "resource-hints",
+    "title": "Resource hints",
+    "blurb": "Telling the browser early what it will need soon.",
+    "order": 15,
+    "track": "delivery-and-scale",
+    "lessons": [
+      "preconnect-and-preload",
+      "prefetch-and-speculation-rules"
+    ]
+  },
+  {
+    "id": "service-workers",
+    "title": "Service workers",
+    "blurb": "A script between the page and the network that can cache and serve files.",
+    "order": 16,
+    "track": "delivery-and-scale",
+    "lessons": [
+      "service-worker-lifecycle",
+      "cache-api-and-caching-strategies"
+    ]
+  },
+  {
+    "id": "rendering-architectures",
+    "title": "Rendering architectures",
+    "blurb": "Where the HTML is built, and what that does to speed.",
+    "order": 17,
+    "track": "delivery-and-scale",
+    "lessons": [
+      "csr-ssr-ssg",
+      "hydration",
+      "choosing-a-rendering-strategy"
+    ]
+  },
+  {
+    "id": "rum",
+    "title": "Real user monitoring",
+    "blurb": "Collecting performance data from real visitors and finding out why it is slow.",
+    "order": 18,
+    "track": "delivery-and-scale",
+    "lessons": [
+      "web-vitals-library",
+      "field-data-segments"
+    ]
+  },
+  {
+    "id": "budgets",
+    "title": "Performance budgets",
+    "blurb": "Limits that keep a fast site fast as it grows.",
+    "order": 19,
+    "track": "delivery-and-scale",
+    "lessons": [
+      "performance-budgets",
+      "budgets-in-ci"
+    ]
+  },
+  {
+    "id": "audits",
+    "title": "Performance audits",
+    "blurb": "A repeatable way to find, fix and prove performance problems.",
+    "order": 20,
+    "track": "delivery-and-scale",
+    "lessons": [
+      "audit-workflow",
+      "project-audit-report"
+    ]
   }
 ]

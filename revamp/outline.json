@@ -1,0 +1,728 @@
+[
+  {
+    "num": "1.1",
+    "chapter": 1,
+    "slug": "web-performance",
+    "title": "Web performance",
+    "kind": "concept",
+    "topic": "web-performance",
+    "track": "foundations",
+    "content": "What \"fast\" means (loading, rendering, responding); why it matters to people and to the business.",
+    "absorbs": [
+      "what-web-performance-means",
+      "business-and-human-impact"
+    ]
+  },
+  {
+    "num": "1.2",
+    "chapter": 1,
+    "slug": "perceived-performance",
+    "title": "Perceived performance",
+    "kind": "concept",
+    "topic": "web-performance",
+    "track": "foundations",
+    "content": "What users actually feel; user-centric metrics; the RAIL model as a way of thinking; measuring real users, not your laptop.",
+    "absorbs": [
+      "perceived-performance",
+      "rail-model",
+      "optimizing-for-real-users"
+    ]
+  },
+  {
+    "num": "2.1",
+    "chapter": 2,
+    "slug": "navigation",
+    "title": "Navigation",
+    "kind": "concept",
+    "topic": "navigation",
+    "track": "foundations",
+    "content": "Every step from typing a URL to the first byte: cache, redirect, DNS, TCP, TLS, request, TTFB (stepped diagram).",
+    "absorbs": [
+      "anatomy-of-a-navigation",
+      "dns-resolution",
+      "tcp-and-tls-handshakes",
+      "ttfb-and-first-byte"
+    ]
+  },
+  {
+    "num": "2.2",
+    "chapter": 2,
+    "slug": "network-waterfall",
+    "title": "The network waterfall",
+    "kind": "task",
+    "topic": "navigation",
+    "track": "foundations",
+    "content": "Recording the café page in the Network panel, reading the columns and the waterfall, spotting chains and slow requests.",
+    "absorbs": [
+      "secondary-resources-waterfall",
+      "reading-the-waterfall",
+      "network-panel-columns",
+      "recording-network-traces",
+      "spotting-loading-bottlenecks"
+    ]
+  },
+  {
+    "num": "3.1",
+    "chapter": 3,
+    "slug": "dom-cssom-render-tree",
+    "title": "DOM, CSSOM and the render tree",
+    "kind": "concept",
+    "topic": "rendering-path",
+    "track": "foundations",
+    "content": "How HTML and CSS become pixels: parse, style, layout, paint, composite.",
+    "absorbs": [
+      "dom-construction",
+      "render-tree-layout-paint",
+      "critical-path-metrics"
+    ]
+  },
+  {
+    "num": "3.2",
+    "chapter": 3,
+    "slug": "render-blocking-css",
+    "title": "Render-blocking CSS",
+    "kind": "task",
+    "topic": "rendering-path",
+    "track": "foundations",
+    "content": "Why CSS blocks the first paint, finding blockers, `media` on stylesheets, inlining critical CSS and loading the rest later.",
+    "absorbs": [
+      "cssom-and-render-blocking-css",
+      "identifying-render-blockers",
+      "media-queries-for-stylesheets",
+      "inlining-critical-css",
+      "async-non-critical-css"
+    ]
+  },
+  {
+    "num": "3.3",
+    "chapter": 3,
+    "slug": "script-loading",
+    "title": "Script loading",
+    "kind": "concept",
+    "topic": "rendering-path",
+    "track": "foundations",
+    "content": "Parser-blocking scripts; `defer`, `async` and `type=\"module\"`, with a timeline of each.",
+    "absorbs": [
+      "parser-blocking-javascript",
+      "defer-and-async-scripts"
+    ]
+  },
+  {
+    "num": "4.1",
+    "chapter": 4,
+    "slug": "core-web-vitals",
+    "title": "Core Web Vitals",
+    "kind": "concept",
+    "topic": "core-web-vitals",
+    "track": "foundations",
+    "content": "The three vitals, \"good / needs improvement / poor\" thresholds, the 75th percentile, supporting metrics (FCP, TTFB, TBT).",
+    "absorbs": [
+      "core-web-vitals-overview",
+      "diagnostic-web-vitals"
+    ]
+  },
+  {
+    "num": "4.2",
+    "chapter": 4,
+    "slug": "largest-contentful-paint",
+    "title": "Largest Contentful Paint (LCP)",
+    "kind": "concept",
+    "topic": "core-web-vitals",
+    "track": "foundations",
+    "content": "What counts as the LCP element, when it is recorded, what makes it slow.",
+    "absorbs": [
+      "largest-contentful-paint-metric"
+    ]
+  },
+  {
+    "num": "4.3",
+    "chapter": 4,
+    "slug": "cumulative-layout-shift",
+    "title": "Cumulative Layout Shift (CLS)",
+    "kind": "concept",
+    "topic": "core-web-vitals",
+    "track": "foundations",
+    "content": "What a layout shift is, how shifts are scored and grouped, which shifts don't count.",
+    "absorbs": [
+      "cumulative-layout-shift-metric"
+    ]
+  },
+  {
+    "num": "4.4",
+    "chapter": 4,
+    "slug": "interaction-to-next-paint",
+    "title": "Interaction to Next Paint (INP)",
+    "kind": "concept",
+    "topic": "core-web-vitals",
+    "track": "foundations",
+    "content": "What an interaction is, why INP replaced FID, which interaction is reported.",
+    "absorbs": [
+      "interaction-to-next-paint-metric"
+    ]
+  },
+  {
+    "num": "5.1",
+    "chapter": 5,
+    "slug": "lab-data-and-lighthouse",
+    "title": "Lab data and Lighthouse",
+    "kind": "task",
+    "topic": "measurement",
+    "track": "foundations",
+    "content": "What lab data is; running Lighthouse on the café page; opportunities vs diagnostics.",
+    "absorbs": [
+      "lab-data-characteristics",
+      "running-lighthouse",
+      "opportunities-vs-diagnostics"
+    ]
+  },
+  {
+    "num": "5.2",
+    "chapter": 5,
+    "slug": "lighthouse-performance-score",
+    "title": "The Lighthouse performance score",
+    "kind": "concept",
+    "topic": "measurement",
+    "track": "foundations",
+    "content": "How the score is built from weighted metrics, and why a score is not the goal.",
+    "absorbs": [
+      "lighthouse-score-weights",
+      "lighthouse-score-traps"
+    ]
+  },
+  {
+    "num": "5.3",
+    "chapter": 5,
+    "slug": "field-data",
+    "title": "Field data",
+    "kind": "concept",
+    "topic": "measurement",
+    "track": "foundations",
+    "content": "Real-user data, CrUX, PageSpeed Insights, and why lab and field numbers differ.",
+    "absorbs": [
+      "field-data-and-rum",
+      "chrome-ux-report-crux",
+      "pagespeed-insights-analysis",
+      "why-lab-and-field-differ"
+    ]
+  },
+  {
+    "num": "5.4",
+    "chapter": 5,
+    "slug": "project-first-audit",
+    "title": "Project: a first audit",
+    "kind": "build",
+    "topic": "measurement",
+    "track": "foundations",
+    "content": "Measure the café page in lab and field terms and write down its three biggest problems.",
+    "absorbs": []
+  },
+  {
+    "num": "6.1",
+    "chapter": 6,
+    "slug": "lcp-phases",
+    "title": "The four phases of LCP",
+    "kind": "concept",
+    "topic": "lcp",
+    "track": "optimizing",
+    "content": "TTFB, load delay, load time, render delay; finding the LCP element; text LCP.",
+    "absorbs": [
+      "identifying-the-lcp-element",
+      "the-four-phases-of-lcp",
+      "optimizing-text-lcp"
+    ]
+  },
+  {
+    "num": "6.2",
+    "chapter": 6,
+    "slug": "lcp-resource-priority",
+    "title": "LCP resource priority",
+    "kind": "task",
+    "topic": "lcp",
+    "track": "optimizing",
+    "content": "Making the hero image start early: discoverable in HTML, `fetchpriority=\"high\"`, preload when needed, never lazy-loading it.",
+    "absorbs": [
+      "prioritizing-the-lcp-resource",
+      "fetchpriority-attribute",
+      "never-lazy-load-lcp"
+    ]
+  },
+  {
+    "num": "7.1",
+    "chapter": 7,
+    "slug": "image-formats",
+    "title": "Image formats and compression",
+    "kind": "concept",
+    "topic": "images",
+    "track": "optimizing",
+    "content": "JPEG, PNG, WebP, AVIF, SVG; quality settings; decoding cost.",
+    "absorbs": [
+      "modern-image-formats",
+      "image-decoding-and-compression"
+    ]
+  },
+  {
+    "num": "7.2",
+    "chapter": 7,
+    "slug": "responsive-images",
+    "title": "Responsive images",
+    "kind": "task",
+    "topic": "images",
+    "track": "optimizing",
+    "content": "`srcset`, `sizes`, `<picture>` for art direction, and native lazy loading for images below the fold.",
+    "absorbs": [
+      "responsive-images-srcset-sizes",
+      "the-picture-element-art-direction",
+      "native-lazy-loading"
+    ]
+  },
+  {
+    "num": "8.1",
+    "chapter": 8,
+    "slug": "font-loading",
+    "title": "Font loading",
+    "kind": "task",
+    "topic": "fonts",
+    "track": "optimizing",
+    "content": "How a browser finds and loads a font, `font-display`, WOFF2, subsetting, preloading the one font that matters.",
+    "absorbs": [
+      "font-display-strategies",
+      "shipping-woff2",
+      "font-subsetting",
+      "preloading-critical-fonts"
+    ]
+  },
+  {
+    "num": "8.2",
+    "chapter": 8,
+    "slug": "fallback-fonts",
+    "title": "Fallback fonts",
+    "kind": "troubleshoot",
+    "topic": "fonts",
+    "track": "optimizing",
+    "content": "Why swapping fonts shifts text, and metric overrides (`size-adjust`, `ascent-override` ...) that stop it.",
+    "absorbs": [
+      "font-fallback-metric-overrides",
+      "preventing-font-layout-shifts"
+    ]
+  },
+  {
+    "num": "9.1",
+    "chapter": 9,
+    "slug": "layout-shifts",
+    "title": "Layout shifts",
+    "kind": "troubleshoot",
+    "topic": "layout-stability",
+    "track": "optimizing",
+    "content": "Finding what moved and why; `width`/`height` and `aspect-ratio` on images and embeds.",
+    "absorbs": [
+      "anatomy-of-a-layout-shift",
+      "setting-explicit-image-dimensions"
+    ]
+  },
+  {
+    "num": "9.2",
+    "chapter": 9,
+    "slug": "dynamic-content-and-animations",
+    "title": "Dynamic content and animations",
+    "kind": "task",
+    "topic": "layout-stability",
+    "track": "optimizing",
+    "content": "Reserving space for the late opening-hours banner and ads; animating with `transform`/`opacity` instead of layout properties.",
+    "absorbs": [
+      "reserving-space-for-dynamic-content",
+      "shift-free-css-animations"
+    ]
+  },
+  {
+    "num": "10.1",
+    "chapter": 10,
+    "slug": "event-loop-and-long-tasks",
+    "title": "The event loop and long tasks",
+    "kind": "concept",
+    "topic": "main-thread",
+    "track": "optimizing",
+    "content": "One main thread, tasks, the 50 ms long task; finding them in the Performance panel.",
+    "absorbs": [
+      "the-single-threaded-event-loop",
+      "identifying-long-tasks"
+    ]
+  },
+  {
+    "num": "10.2",
+    "chapter": 10,
+    "slug": "javascript-cost",
+    "title": "The cost of JavaScript",
+    "kind": "concept",
+    "topic": "main-thread",
+    "track": "optimizing",
+    "content": "Download, parse, compile, execute; why the same bytes of JS cost more than an image.",
+    "absorbs": [
+      "the-javascript-cost-model"
+    ]
+  },
+  {
+    "num": "10.3",
+    "chapter": 10,
+    "slug": "yielding",
+    "title": "Yielding",
+    "kind": "task",
+    "topic": "main-thread",
+    "track": "optimizing",
+    "content": "Breaking up long tasks: `setTimeout`, `scheduler.yield()`, and what each does to task order.",
+    "absorbs": [
+      "yielding-to-the-main-thread",
+      "scheduling-with-scheduler-yield"
+    ]
+  },
+  {
+    "num": "10.4",
+    "chapter": 10,
+    "slug": "web-workers",
+    "title": "Web workers",
+    "kind": "task",
+    "topic": "main-thread",
+    "track": "optimizing",
+    "content": "Moving heavy work off the main thread; what a worker can and cannot touch.",
+    "absorbs": [
+      "offloading-to-web-workers"
+    ]
+  },
+  {
+    "num": "11.1",
+    "chapter": 11,
+    "slug": "input-delay",
+    "title": "Input delay",
+    "kind": "concept",
+    "topic": "interactions",
+    "track": "optimizing",
+    "content": "The three parts of an interaction (input delay, processing, presentation); why the page is busy when the user clicks.",
+    "absorbs": [
+      "anatomy-of-an-interaction",
+      "reducing-input-delay"
+    ]
+  },
+  {
+    "num": "11.2",
+    "chapter": 11,
+    "slug": "event-handlers-and-presentation-delay",
+    "title": "Event handlers and presentation delay",
+    "kind": "troubleshoot",
+    "topic": "interactions",
+    "track": "optimizing",
+    "content": "Making the \"Add to order\" click fast: do the visible update first, defer the rest, avoid layout thrashing, keep the DOM small.",
+    "absorbs": [
+      "optimizing-event-handlers",
+      "minimizing-presentation-delay",
+      "avoiding-layout-thrashing"
+    ]
+  },
+  {
+    "num": "12.1",
+    "chapter": 12,
+    "slug": "code-splitting",
+    "title": "Code splitting",
+    "kind": "task",
+    "topic": "bundles",
+    "track": "optimizing",
+    "content": "`import()` and loading code only when a feature is used.",
+    "absorbs": [
+      "code-splitting-with-dynamic-import"
+    ]
+  },
+  {
+    "num": "12.2",
+    "chapter": 12,
+    "slug": "bundle-size",
+    "title": "Bundle size",
+    "kind": "task",
+    "topic": "bundles",
+    "track": "optimizing",
+    "content": "Tree shaking, minification, auditing dependencies, dropping legacy polyfills.",
+    "absorbs": [
+      "tree-shaking-dead-code",
+      "build-time-minification",
+      "auditing-bundle-dependencies",
+      "removing-legacy-polyfills"
+    ]
+  },
+  {
+    "num": "12.3",
+    "chapter": 12,
+    "slug": "project-faster-cafe-page",
+    "title": "Project: a faster café page",
+    "kind": "build",
+    "topic": "bundles",
+    "track": "optimizing",
+    "content": "Apply chapters 6–12 to the café page, then measure again and compare with lesson 5.4.",
+    "absorbs": [
+      "fixing-core-vitals-in-practice",
+      "fixing-the-critical-path-in-practice"
+    ]
+  },
+  {
+    "num": "13.1",
+    "chapter": 13,
+    "slug": "cache-control",
+    "title": "Cache-Control",
+    "kind": "concept",
+    "topic": "http-caching",
+    "track": "delivery-and-scale",
+    "content": "How the browser cache decides; `max-age`, `no-cache` vs `no-store`, `private`/`public`.",
+    "absorbs": [
+      "cache-control-fundamentals",
+      "no-cache-versus-no-store"
+    ]
+  },
+  {
+    "num": "13.2",
+    "chapter": 13,
+    "slug": "revalidation",
+    "title": "Revalidation",
+    "kind": "concept",
+    "topic": "http-caching",
+    "track": "delivery-and-scale",
+    "content": "`ETag`, `Last-Modified`, `304 Not Modified`, `stale-while-revalidate`.",
+    "absorbs": [
+      "validation-with-etags"
+    ]
+  },
+  {
+    "num": "13.3",
+    "chapter": 13,
+    "slug": "caching-strategy",
+    "title": "Caching strategy",
+    "kind": "task",
+    "topic": "http-caching",
+    "track": "delivery-and-scale",
+    "content": "Fingerprinted files cached for a year with `immutable`; short or no caching for HTML.",
+    "absorbs": [
+      "the-immutable-cache-pattern",
+      "html-caching-rules"
+    ]
+  },
+  {
+    "num": "14.1",
+    "chapter": 14,
+    "slug": "compression",
+    "title": "Compression",
+    "kind": "task",
+    "topic": "delivery",
+    "track": "delivery-and-scale",
+    "content": "gzip vs Brotli (and zstd if supported by then), static vs on-the-fly, what not to compress.",
+    "absorbs": [
+      "gzip-versus-brotli",
+      "static-versus-dynamic-compression",
+      "what-not-to-compress"
+    ]
+  },
+  {
+    "num": "14.2",
+    "chapter": 14,
+    "slug": "http2-and-http3",
+    "title": "HTTP/2 and HTTP/3",
+    "kind": "concept",
+    "topic": "delivery",
+    "track": "delivery-and-scale",
+    "content": "Why HTTP/1.1 tricks (bundling, domain sharding) are no longer needed; multiplexing; QUIC.",
+    "absorbs": [
+      "http1-limitations-and-workarounds",
+      "http2-multiplexing",
+      "http3-and-quic"
+    ]
+  },
+  {
+    "num": "14.3",
+    "chapter": 14,
+    "slug": "cdns",
+    "title": "CDNs",
+    "kind": "concept",
+    "topic": "delivery",
+    "track": "delivery-and-scale",
+    "content": "Edge servers, cache keys, what a CDN can and cannot cache.",
+    "absorbs": [
+      "cdn-edge-caching"
+    ]
+  },
+  {
+    "num": "15.1",
+    "chapter": 15,
+    "slug": "preconnect-and-preload",
+    "title": "Preconnect and preload",
+    "kind": "task",
+    "topic": "resource-hints",
+    "track": "delivery-and-scale",
+    "content": "`dns-prefetch`, `preconnect`, `preload`; the cost of hinting too much.",
+    "absorbs": [
+      "connection-hints-dns-and-preconnect",
+      "preloading-critical-assets",
+      "priority-budget-and-over-hinting"
+    ]
+  },
+  {
+    "num": "15.2",
+    "chapter": 15,
+    "slug": "prefetch-and-speculation-rules",
+    "title": "Prefetch and speculation rules",
+    "kind": "task",
+    "topic": "resource-hints",
+    "track": "delivery-and-scale",
+    "content": "Getting the next page ready: `prefetch`, Speculation Rules (prefetch / prerender), when not to.",
+    "absorbs": [
+      "prefetch-and-speculation-rules"
+    ]
+  },
+  {
+    "num": "16.1",
+    "chapter": 16,
+    "slug": "service-worker-lifecycle",
+    "title": "The service worker lifecycle",
+    "kind": "concept",
+    "topic": "service-workers",
+    "track": "delivery-and-scale",
+    "content": "What a service worker is; register, install, activate, fetch (stepped diagram); updates.",
+    "absorbs": [
+      "service-worker-architecture",
+      "service-worker-lifecycle"
+    ]
+  },
+  {
+    "num": "16.2",
+    "chapter": 16,
+    "slug": "cache-api-and-caching-strategies",
+    "title": "The Cache API and caching strategies",
+    "kind": "task",
+    "topic": "service-workers",
+    "track": "delivery-and-scale",
+    "content": "Cache-first, network-first, stale-while-revalidate; versioning and cleaning old caches.",
+    "absorbs": [
+      "the-cache-api",
+      "runtime-caching-strategies",
+      "cache-versioning-and-cleanup"
+    ]
+  },
+  {
+    "num": "17.1",
+    "chapter": 17,
+    "slug": "csr-ssr-ssg",
+    "title": "CSR, SSR and SSG",
+    "kind": "concept",
+    "topic": "rendering-architectures",
+    "track": "delivery-and-scale",
+    "content": "Where the HTML is built and what that does to LCP and INP.",
+    "absorbs": [
+      "client-side-rendering",
+      "server-side-rendering",
+      "static-site-generation"
+    ]
+  },
+  {
+    "num": "17.2",
+    "chapter": 17,
+    "slug": "hydration",
+    "title": "Hydration",
+    "kind": "concept",
+    "topic": "rendering-architectures",
+    "track": "delivery-and-scale",
+    "content": "What hydration costs; streaming SSR and islands as ways to pay less.",
+    "absorbs": [
+      "the-hydration-cost",
+      "streaming-ssr-and-islands"
+    ]
+  },
+  {
+    "num": "17.3",
+    "chapter": 17,
+    "slug": "choosing-a-rendering-strategy",
+    "title": "Choosing a rendering strategy",
+    "kind": "concept",
+    "topic": "rendering-architectures",
+    "track": "delivery-and-scale",
+    "content": "A decision guide by type of page.",
+    "absorbs": [
+      "choosing-a-rendering-strategy"
+    ]
+  },
+  {
+    "num": "18.1",
+    "chapter": 18,
+    "slug": "web-vitals-library",
+    "title": "The web-vitals library",
+    "kind": "task",
+    "topic": "rum",
+    "track": "delivery-and-scale",
+    "content": "Collecting LCP, CLS and INP from real visitors, with attribution data that says *why*.",
+    "absorbs": [
+      "rum-with-web-vitals-library",
+      "debugging-with-attribution-data"
+    ]
+  },
+  {
+    "num": "18.2",
+    "chapter": 18,
+    "slug": "field-data-segments",
+    "title": "Field data segments",
+    "kind": "concept",
+    "topic": "rum",
+    "track": "delivery-and-scale",
+    "content": "Splitting data by device, connection, country, page type; reading percentiles.",
+    "absorbs": [
+      "segmenting-field-data"
+    ]
+  },
+  {
+    "num": "19.1",
+    "chapter": 19,
+    "slug": "performance-budgets",
+    "title": "Performance budgets",
+    "kind": "concept",
+    "topic": "budgets",
+    "track": "delivery-and-scale",
+    "content": "Kinds of budget (metrics, sizes, counts) and realistic targets.",
+    "absorbs": [
+      "performance-budget-types",
+      "setting-realistic-targets"
+    ]
+  },
+  {
+    "num": "19.2",
+    "chapter": 19,
+    "slug": "budgets-in-ci",
+    "title": "Budgets in CI",
+    "kind": "task",
+    "topic": "budgets",
+    "track": "delivery-and-scale",
+    "content": "Failing a build on a regression (Lighthouse CI or bundle-size checks); owners and culture.",
+    "absorbs": [
+      "enforcing-budgets-in-ci",
+      "preventing-performance-regressions",
+      "budget-governance-and-culture"
+    ]
+  },
+  {
+    "num": "20.1",
+    "chapter": 20,
+    "slug": "audit-workflow",
+    "title": "The audit workflow",
+    "kind": "task",
+    "topic": "audits",
+    "track": "delivery-and-scale",
+    "content": "From field data to a ranked list of fixes, triaged by user impact.",
+    "absorbs": [
+      "the-audit-workflow-overview",
+      "triage-by-user-impact"
+    ]
+  },
+  {
+    "num": "20.2",
+    "chapter": 20,
+    "slug": "project-audit-report",
+    "title": "Project: an audit report",
+    "kind": "build",
+    "topic": "audits",
+    "track": "delivery-and-scale",
+    "content": "Full audit of the café site, fixes, and proving the gain with before/after numbers.",
+    "absorbs": [
+      "verifying-and-measuring-gains"
+    ]
+  }
+]
