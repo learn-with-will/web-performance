@@ -10,8 +10,8 @@ _What a fast page means for the people using it, and why it matters._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 1.1 | **Web performance** | `web-performance` | Concept | What "fast" means (loading, rendering, responding); why it matters to people and to the business. | `what-web-performance-means`, `business-and-human-impact` | ⬜ |
-| 1.2 | **Perceived performance** | `perceived-performance` | Concept | What users actually feel; user-centric metrics; the RAIL model as a way of thinking; measuring real users, not your laptop. | `rail-model`, `optimizing-for-real-users` | ⬜ |
+| 1.1 | **Web performance** | `web-performance` | Concept | What "fast" means (loading, rendering, responding); why it matters to people and to the business. | `what-web-performance-means`, `business-and-human-impact` | ✅ |
+| 1.2 | **Perceived performance** | `perceived-performance` | Concept | What users actually feel; user-centric metrics; the RAIL model as a way of thinking; measuring real users, not your laptop. | `rail-model`, `optimizing-for-real-users` | ✅ |
 
 ### 2. Navigation and the network
 
@@ -20,7 +20,7 @@ _Every step between typing a URL and the first bytes of the page, and how to see
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
 | 2.1 | **Navigation** | `navigation` | Concept | Every step from typing a URL to the first byte: cache, redirect, DNS, TCP, TLS, request, TTFB (stepped diagram). | `anatomy-of-a-navigation`, `dns-resolution`, `tcp-and-tls-handshakes`, `ttfb-and-first-byte` | ✅ |
-| 2.2 | **The network waterfall** | `network-waterfall` | How-to | Recording the café page in the Network panel, reading the columns and the waterfall, spotting chains and slow requests. | `secondary-resources-waterfall`, `reading-the-waterfall`, `network-panel-columns`, `recording-network-traces`, `spotting-loading-bottlenecks` | ⬜ |
+| 2.2 | **The network waterfall** | `network-waterfall` | How-to | Recording the café page in the Network panel, reading the columns and the waterfall, spotting chains and slow requests. | `secondary-resources-waterfall`, `reading-the-waterfall`, `network-panel-columns`, `recording-network-traces`, `spotting-loading-bottlenecks` | ✅ |
 
 ### 3. The critical rendering path
 
@@ -28,9 +28,9 @@ _How HTML, CSS and scripts become pixels, and what holds the first paint back._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 3.1 | **DOM, CSSOM and the render tree** | `dom-cssom-render-tree` | Concept | How HTML and CSS become pixels: parse, style, layout, paint, composite. | `dom-construction`, `render-tree-layout-paint`, `critical-path-metrics` | ⬜ |
-| 3.2 | **Render-blocking CSS** | `render-blocking-css` | How-to | Why CSS blocks the first paint, finding blockers, `media` on stylesheets, inlining critical CSS and loading the rest later. | `cssom-and-render-blocking-css`, `identifying-render-blockers`, `media-queries-for-stylesheets`, `inlining-critical-css`, `async-non-critical-css` | ⬜ |
-| 3.3 | **Script loading** | `script-loading` | Concept | Parser-blocking scripts; `defer`, `async` and `type="module"`, with a timeline of each. | `parser-blocking-javascript`, `defer-and-async-scripts` | ⬜ |
+| 3.1 | **DOM, CSSOM and the render tree** | `dom-cssom-render-tree` | Concept | How HTML and CSS become pixels: parse, style, layout, paint, composite. | `dom-construction`, `render-tree-layout-paint`, `critical-path-metrics` | ✅ |
+| 3.2 | **Render-blocking CSS** | `render-blocking-css` | How-to | Why CSS blocks the first paint, finding blockers, `media` on stylesheets, inlining critical CSS and loading the rest later. | `cssom-and-render-blocking-css`, `identifying-render-blockers`, `media-queries-for-stylesheets`, `inlining-critical-css`, `async-non-critical-css` | ✅ |
+| 3.3 | **Script loading** | `script-loading` | Concept | Parser-blocking scripts; `defer`, `async` and `type="module"`, with a timeline of each. | `parser-blocking-javascript`, `defer-and-async-scripts` | ✅ |
 
 ### 4. Core Web Vitals
 
@@ -38,10 +38,10 @@ _The three numbers Google uses to judge loading, stability and responsiveness._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 4.1 | **Core Web Vitals** | `core-web-vitals` | Concept | The three vitals, "good / needs improvement / poor" thresholds, the 75th percentile, supporting metrics (FCP, TTFB, TBT). | `core-web-vitals-overview`, `diagnostic-web-vitals` | ⬜ |
-| 4.2 | **Largest Contentful Paint (LCP)** | `largest-contentful-paint` | Concept | What counts as the LCP element, when it is recorded, what makes it slow. | `largest-contentful-paint-metric` | ⬜ |
-| 4.3 | **Cumulative Layout Shift (CLS)** | `cumulative-layout-shift` | Concept | What a layout shift is, how shifts are scored and grouped, which shifts don't count. | `cumulative-layout-shift-metric` | ⬜ |
-| 4.4 | **Interaction to Next Paint (INP)** | `interaction-to-next-paint` | Concept | What an interaction is, why INP replaced FID, which interaction is reported. | `interaction-to-next-paint-metric` | ⬜ |
+| 4.1 | **Core Web Vitals** | `core-web-vitals` | Concept | The three vitals, "good / needs improvement / poor" thresholds, the 75th percentile, supporting metrics (FCP, TTFB, TBT). | `core-web-vitals-overview`, `diagnostic-web-vitals` | ✅ |
+| 4.2 | **Largest Contentful Paint (LCP)** | `largest-contentful-paint` | Concept | What counts as the LCP element, when it is recorded, what makes it slow. | `largest-contentful-paint-metric` | ✅ |
+| 4.3 | **Cumulative Layout Shift (CLS)** | `cumulative-layout-shift` | Concept | What a layout shift is, how shifts are scored and grouped, which shifts don't count. | `cumulative-layout-shift-metric` | ✅ |
+| 4.4 | **Interaction to Next Paint (INP)** | `interaction-to-next-paint` | Concept | What an interaction is, why INP replaced FID, which interaction is reported. | `interaction-to-next-paint-metric` | ✅ |
 
 ### 5. Measurement
 
@@ -49,10 +49,10 @@ _Measuring a page in the lab with Lighthouse and in the field with real-user dat
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 5.1 | **Lab data and Lighthouse** | `lab-data-and-lighthouse` | How-to | What lab data is; running Lighthouse on the café page; opportunities vs diagnostics. | `lab-data-characteristics`, `running-lighthouse`, `opportunities-vs-diagnostics` | ⬜ |
-| 5.2 | **The Lighthouse performance score** | `lighthouse-performance-score` | Concept | How the score is built from weighted metrics, and why a score is not the goal. | `lighthouse-score-weights`, `lighthouse-score-traps` | ⬜ |
-| 5.3 | **Field data** | `field-data` | Concept | Real-user data, CrUX, PageSpeed Insights, and why lab and field numbers differ. | `field-data-and-rum`, `chrome-ux-report-crux`, `pagespeed-insights-analysis`, `why-lab-and-field-differ` | ⬜ |
-| 5.4 | **Project: a first audit** | `project-first-audit` | Project | Measure the café page in lab and field terms and write down its three biggest problems. | — | ⬜ |
+| 5.1 | **Lab data and Lighthouse** | `lab-data-and-lighthouse` | How-to | What lab data is; running Lighthouse on the café page; opportunities vs diagnostics. | `lab-data-characteristics`, `running-lighthouse`, `opportunities-vs-diagnostics` | ✅ |
+| 5.2 | **The Lighthouse performance score** | `lighthouse-performance-score` | Concept | How the score is built from weighted metrics, and why a score is not the goal. | `lighthouse-score-weights`, `lighthouse-score-traps` | ✅ |
+| 5.3 | **Field data** | `field-data` | Concept | Real-user data, CrUX, PageSpeed Insights, and why lab and field numbers differ. | `field-data-and-rum`, `chrome-ux-report-crux`, `pagespeed-insights-analysis`, `why-lab-and-field-differ` | ✅ |
+| 5.4 | **Project: a first audit** | `project-first-audit` | Project | Measure the café page in lab and field terms and write down its three biggest problems. | — | ✅ |
 
 ## Track 2: Optimizing (intermediate)
 
