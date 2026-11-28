@@ -78,7 +78,7 @@
     ]
   },
   "home": {
-    "badge": "Rebuilt as a clear path: from how a page loads to fixing Core Web Vitals",
+    "badge": "Rebuilt as a clear path for beginners",
     "searchExamples": [
       "LCP",
       "Cache-Control",
@@ -87,7 +87,7 @@
     "featuredLesson": "lcp-resource-priority",
     "featuredCode": {
       "lang": "html",
-      "code": "<link rel=\"preload\" href=\"/hero.avif\" as=\"image\" fetchpriority=\"high\">\n<img src=\"/hero.avif\" alt=\"Hero\" width=\"1200\" height=\"600\">"
+      "code": "<!-- The LCP image: in the HTML, sized, high priority -->\n<img src=\"/hero.avif\" alt=\"Inside the café\"\n     width=\"1200\" height=\"600\" fetchpriority=\"high\">"
     },
     "quizPreview": {
       "topic": "Core Web Vitals",
