@@ -130,9 +130,9 @@ _Letting the browser reuse files instead of downloading them again._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 13.1 | **Cache-Control** | `cache-control` | Concept | How the browser cache decides; `max-age`, `no-cache` vs `no-store`, `private`/`public`. | `cache-control-fundamentals`, `no-cache-versus-no-store` | ⬜ |
-| 13.2 | **Revalidation** | `revalidation` | Concept | `ETag`, `Last-Modified`, `304 Not Modified`, `stale-while-revalidate`. | `validation-with-etags` | ⬜ |
-| 13.3 | **Caching strategy** | `caching-strategy` | How-to | Fingerprinted files cached for a year with `immutable`; short or no caching for HTML. | `the-immutable-cache-pattern`, `html-caching-rules` | ⬜ |
+| 13.1 | **Cache-Control** | `cache-control` | Concept | How the browser cache decides; `max-age`, `no-cache` vs `no-store`, `private`/`public`. | `cache-control-fundamentals`, `no-cache-versus-no-store` | ✅ |
+| 13.2 | **Revalidation** | `revalidation` | Concept | `ETag`, `Last-Modified`, `304 Not Modified`, `stale-while-revalidate`. | `validation-with-etags` | ✅ |
+| 13.3 | **Caching strategy** | `caching-strategy` | How-to | Fingerprinted files cached for a year with `immutable`; short or no caching for HTML. | `the-immutable-cache-pattern`, `html-caching-rules` | ✅ |
 
 ### 14. Content delivery
 
@@ -140,9 +140,9 @@ _Compression, modern HTTP and CDNs: getting bytes to people faster._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 14.1 | **Compression** | `compression` | How-to | gzip vs Brotli (and zstd if supported by then), static vs on-the-fly, what not to compress. | `gzip-versus-brotli`, `static-versus-dynamic-compression`, `what-not-to-compress` | ⬜ |
-| 14.2 | **HTTP/2 and HTTP/3** | `http2-and-http3` | Concept | Why HTTP/1.1 tricks (bundling, domain sharding) are no longer needed; multiplexing; QUIC. | `http1-limitations-and-workarounds`, `http2-multiplexing`, `http3-and-quic` | ⬜ |
-| 14.3 | **CDNs** | `cdns` | Concept | Edge servers, cache keys, what a CDN can and cannot cache. | `cdn-edge-caching` | ⬜ |
+| 14.1 | **Compression** | `compression` | How-to | gzip vs Brotli (and zstd if supported by then), static vs on-the-fly, what not to compress. | `gzip-versus-brotli`, `static-versus-dynamic-compression`, `what-not-to-compress` | ✅ |
+| 14.2 | **HTTP/2 and HTTP/3** | `http2-and-http3` | Concept | Why HTTP/1.1 tricks (bundling, domain sharding) are no longer needed; multiplexing; QUIC. | `http1-limitations-and-workarounds`, `http2-multiplexing`, `http3-and-quic` | ✅ |
+| 14.3 | **CDNs** | `cdns` | Concept | Edge servers, cache keys, what a CDN can and cannot cache. | `cdn-edge-caching` | ✅ |
 
 ### 15. Resource hints
 
@@ -150,8 +150,8 @@ _Telling the browser early what it will need soon._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 15.1 | **Preconnect and preload** | `preconnect-and-preload` | How-to | `dns-prefetch`, `preconnect`, `preload`; the cost of hinting too much. | `connection-hints-dns-and-preconnect`, `preloading-critical-assets`, `priority-budget-and-over-hinting` | ⬜ |
-| 15.2 | **Prefetch and speculation rules** | `prefetch-and-speculation-rules` | How-to | Getting the next page ready: `prefetch`, Speculation Rules (prefetch / prerender), when not to. | — | ⬜ |
+| 15.1 | **Preconnect and preload** | `preconnect-and-preload` | How-to | `dns-prefetch`, `preconnect`, `preload`; the cost of hinting too much. | `connection-hints-dns-and-preconnect`, `preloading-critical-assets`, `priority-budget-and-over-hinting` | ✅ |
+| 15.2 | **Prefetch and speculation rules** | `prefetch-and-speculation-rules` | How-to | Getting the next page ready: `prefetch`, Speculation Rules (prefetch / prerender), when not to. | — | ✅ |
 
 ### 16. Service workers
 
@@ -159,8 +159,8 @@ _A script between the page and the network that can cache and serve files._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 16.1 | **The service worker lifecycle** | `service-worker-lifecycle` | Concept | What a service worker is; register, install, activate, fetch (stepped diagram); updates. | `service-worker-architecture` | ⬜ |
-| 16.2 | **The Cache API and caching strategies** | `cache-api-and-caching-strategies` | How-to | Cache-first, network-first, stale-while-revalidate; versioning and cleaning old caches. | `the-cache-api`, `runtime-caching-strategies`, `cache-versioning-and-cleanup` | ⬜ |
+| 16.1 | **The service worker lifecycle** | `service-worker-lifecycle` | Concept | What a service worker is; register, install, activate, fetch (stepped diagram); updates. | `service-worker-architecture` | ✅ |
+| 16.2 | **The Cache API and caching strategies** | `cache-api-and-caching-strategies` | How-to | Cache-first, network-first, stale-while-revalidate; versioning and cleaning old caches. | `the-cache-api`, `runtime-caching-strategies`, `cache-versioning-and-cleanup` | ✅ |
 
 ### 17. Rendering architectures
 
@@ -168,9 +168,9 @@ _Where the HTML is built, and what that does to speed._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 17.1 | **CSR, SSR and SSG** | `csr-ssr-ssg` | Concept | Where the HTML is built and what that does to LCP and INP. | `client-side-rendering`, `server-side-rendering`, `static-site-generation` | ⬜ |
-| 17.2 | **Hydration** | `hydration` | Concept | What hydration costs; streaming SSR and islands as ways to pay less. | `the-hydration-cost`, `streaming-ssr-and-islands` | ⬜ |
-| 17.3 | **Choosing a rendering strategy** | `choosing-a-rendering-strategy` | Concept | A decision guide by type of page. | — | ⬜ |
+| 17.1 | **CSR, SSR and SSG** | `csr-ssr-ssg` | Concept | Where the HTML is built and what that does to LCP and INP. | `client-side-rendering`, `server-side-rendering`, `static-site-generation` | ✅ |
+| 17.2 | **Hydration** | `hydration` | Concept | What hydration costs; streaming SSR and islands as ways to pay less. | `the-hydration-cost`, `streaming-ssr-and-islands` | ✅ |
+| 17.3 | **Choosing a rendering strategy** | `choosing-a-rendering-strategy` | Concept | A decision guide by type of page. | — | ✅ |
 
 ### 18. Real user monitoring
 
@@ -178,8 +178,8 @@ _Collecting performance data from real visitors and finding out why it is slow._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 18.1 | **The web-vitals library** | `web-vitals-library` | How-to | Collecting LCP, CLS and INP from real visitors, with attribution data that says *why*. | `rum-with-web-vitals-library`, `debugging-with-attribution-data` | ⬜ |
-| 18.2 | **Field data segments** | `field-data-segments` | Concept | Splitting data by device, connection, country, page type; reading percentiles. | `segmenting-field-data` | ⬜ |
+| 18.1 | **The web-vitals library** | `web-vitals-library` | How-to | Collecting LCP, CLS and INP from real visitors, with attribution data that says *why*. | `rum-with-web-vitals-library`, `debugging-with-attribution-data` | ✅ |
+| 18.2 | **Field data segments** | `field-data-segments` | Concept | Splitting data by device, connection, country, page type; reading percentiles. | `segmenting-field-data` | ✅ |
 
 ### 19. Performance budgets
 
@@ -187,8 +187,8 @@ _Limits that keep a fast site fast as it grows._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 19.1 | **Performance budgets** | `performance-budgets` | Concept | Kinds of budget (metrics, sizes, counts) and realistic targets. | `performance-budget-types`, `setting-realistic-targets` | ⬜ |
-| 19.2 | **Budgets in CI** | `budgets-in-ci` | How-to | Failing a build on a regression (Lighthouse CI or bundle-size checks); owners and culture. | `enforcing-budgets-in-ci`, `preventing-performance-regressions`, `budget-governance-and-culture` | ⬜ |
+| 19.1 | **Performance budgets** | `performance-budgets` | Concept | Kinds of budget (metrics, sizes, counts) and realistic targets. | `performance-budget-types`, `setting-realistic-targets` | ✅ |
+| 19.2 | **Budgets in CI** | `budgets-in-ci` | How-to | Failing a build on a regression (Lighthouse CI or bundle-size checks); owners and culture. | `enforcing-budgets-in-ci`, `preventing-performance-regressions`, `budget-governance-and-culture` | ✅ |
 
 ### 20. Performance audits
 
@@ -196,5 +196,5 @@ _A repeatable way to find, fix and prove performance problems._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 20.1 | **The audit workflow** | `audit-workflow` | How-to | From field data to a ranked list of fixes, triaged by user impact. | `the-audit-workflow-overview`, `triage-by-user-impact` | ⬜ |
-| 20.2 | **Project: an audit report** | `project-audit-report` | Project | Full audit of the café site, fixes, and proving the gain with before/after numbers. | `verifying-and-measuring-gains` | ⬜ |
+| 20.1 | **The audit workflow** | `audit-workflow` | How-to | From field data to a ranked list of fixes, triaged by user impact. | `the-audit-workflow-overview`, `triage-by-user-impact` | ✅ |
+| 20.2 | **Project: an audit report** | `project-audit-report` | Project | Full audit of the café site, fixes, and proving the gain with before/after numbers. | `verifying-and-measuring-gains` | ✅ |

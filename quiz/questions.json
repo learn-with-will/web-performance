@@ -1107,7 +1107,7 @@
     "lesson": "performance-budgets",
     "type": "match-pair",
     "prompt": "Match each budget concept to its meaning.",
-    "explanation": "Metric budgets limit outcomes (timings), quantity budgets limit inputs (bytes/requests), score budgets set a minimum tool score, and a regression is an unintended slowdown.",
+    "explanation": "Timing budgets limit what visitors feel, quantity budgets limit bytes and requests, rule-based budgets set a minimum score, and a regression is an unintended slowdown.",
     "pairs": [
       {
         "left": "Metric budget",
@@ -1118,7 +1118,7 @@
         "right": "A limit on bytes or request counts"
       },
       {
-        "left": "Score budget",
+        "left": "Rule-based budget",
         "right": "A minimum tool score, e.g. Lighthouse ≥ 90"
       },
       {
@@ -2040,7 +2040,7 @@
     "lesson": "caching-strategy",
     "type": "single-choice",
     "prompt": "What's the recommended caching for a fingerprinted asset like app.9f2a1c.js?",
-    "explanation": "A hashed filename changes when its content changes, so the URL is effectively permanent — cache it for a year and mark it immutable so it's never revalidated.",
+    "explanation": "A fingerprinted name changes whenever the content changes, so this URL never changes content: cache it for a year and mark it immutable.",
     "options": [
       {
         "id": "a",
@@ -2052,7 +2052,7 @@
       },
       {
         "id": "c",
-        "text": "public, max-age=31536000, immutable"
+        "text": "max-age=31536000, immutable"
       },
       {
         "id": "d",
@@ -2095,7 +2095,7 @@
   {
     "id": "caching-and-compression-06",
     "topic": "http-caching",
-    "lesson": "cache-control",
+    "lesson": "revalidation",
     "type": "ordering",
     "prompt": "Order what happens when a stale cached file is revalidated and hasn't changed.",
     "explanation": "A stale/no-cache resource triggers a conditional request; if the ETag still matches, the server answers 304 and the browser reuses its stored copy without re-downloading.",
@@ -2200,7 +2200,7 @@
     "lesson": "compression",
     "type": "single-choice",
     "prompt": "Which algorithm usually compresses text smaller than gzip?",
-    "explanation": "Brotli typically produces smaller text than gzip, especially when files are precompressed at a high level. zstd is a newer option with emerging support.",
+    "explanation": "Brotli usually produces smaller text than gzip; on the course bundle, Brotli 11 was about 22 % smaller than gzip 6. Zstandard is another option.",
     "options": [
       {
         "id": "a",
@@ -2896,7 +2896,7 @@
     "lesson": "http2-and-http3",
     "type": "fill-blank",
     "prompt": "HTTP/3 runs over a UDP-based transport protocol called ____.",
-    "explanation": "QUIC is the transport under HTTP/3; it provides independent streams, integrated TLS 1.3 (faster setup), and connection migration.",
+    "explanation": "QUIC is the transport under HTTP/3. It has per-stream loss recovery and builds TLS 1.3 into its own handshake.",
     "answer": [
       "QUIC",
       "quic"
@@ -3330,7 +3330,7 @@
     "lesson": "web-vitals-library",
     "type": "fill-blank",
     "prompt": "To reliably send a metric to analytics as the page is unloading, use navigator.____().",
-    "explanation": "navigator.sendBeacon (or fetch with keepalive) reliably delivers the report even as the page unloads, when a normal request might be cancelled.",
+    "explanation": "navigator.sendBeacon delivers the report even while the page is being closed; the web-vitals README uses it on visibilitychange.",
     "answer": [
       "sendBeacon",
       "sendbeacon"
@@ -3364,8 +3364,8 @@
   },
   {
     "id": "monitoring-and-auditing-10",
-    "topic": "budgets",
-    "lesson": "budgets-in-ci",
+    "topic": "rum",
+    "lesson": "field-data-segments",
     "type": "multiple-choice",
     "prompt": "Which are good production-monitoring practices? Select all that apply.",
     "explanation": "Reason in percentiles and segments, understand CrUX's limits, and use your own RUM for coverage. A one-off launch score misses the decay that follows.",
@@ -3462,40 +3462,40 @@
     "topic": "audits",
     "lesson": "audit-workflow",
     "type": "ordering",
-    "prompt": "Order the six steps of the performance audit workflow.",
-    "explanation": "Set goals, measure what real users hit (then diagnose in the lab), triage by impact, fix the biggest bottleneck, verify, and guard against regression.",
+    "prompt": "Order the steps of the audit workflow from lesson 20.1.",
+    "explanation": "Field data decides what matters, breakdowns and the lab explain why, ranking picks the order, and the field confirms.",
     "answer": [
-      "goals",
-      "measure",
-      "triage",
+      "field",
+      "pick",
+      "cause",
+      "rank",
       "fix",
-      "verify",
-      "guard"
+      "confirm"
     ],
     "items": [
       {
-        "id": "goals",
-        "text": "Set goals and a budget"
+        "id": "field",
+        "text": "Start from field data per page and device"
       },
       {
-        "id": "measure",
-        "text": "Measure (field first, then lab)"
+        "id": "pick",
+        "text": "Pick the worst metric on the most visited pages"
       },
       {
-        "id": "triage",
-        "text": "Triage by user impact"
+        "id": "cause",
+        "text": "Find the cause with the breakdowns, reproduce in the lab"
+      },
+      {
+        "id": "rank",
+        "text": "Rank fixes by reach, impact and effort"
       },
       {
         "id": "fix",
-        "text": "Fix the biggest bottleneck first"
+        "text": "Fix one thing and measure in the lab"
       },
       {
-        "id": "verify",
-        "text": "Verify (before/after in lab, confirm in field)"
-      },
-      {
-        "id": "guard",
-        "text": "Guard with a CI budget and monitoring"
+        "id": "confirm",
+        "text": "Confirm in the field, then add a budget"
       }
     ]
   },
@@ -3952,7 +3952,7 @@
     "lesson": "hydration",
     "type": "single-choice",
     "prompt": "What is the core architectural principle of Islands Architecture?",
-    "explanation": "Islands Architecture delivers 100% static HTML by default and selectively hydrates only explicit interactive components.",
+    "explanation": "In an islands design, most of the page stays plain HTML with no JavaScript, and only small interactive pieces are hydrated.",
     "options": [
       {
         "id": "a",
@@ -3979,7 +3979,7 @@
     "lesson": "csr-ssr-ssg",
     "type": "single-choice",
     "prompt": "Why does Static Site Generation (SSG) deliver the fastest Time to First Byte (TTFB)?",
-    "explanation": "SSG pre-renders HTML at build time so edge CDNs can serve static HTML files directly from edge memory cache.",
+    "explanation": "The HTML is built at build time, so the server only sends a file, and a CDN can cache it at every edge.",
     "options": [
       {
         "id": "a",
@@ -4005,8 +4005,8 @@
     "topic": "rendering-architectures",
     "lesson": "hydration",
     "type": "single-choice",
-    "prompt": "What performance phenomenon is commonly known as the \"Uncanny Valley\" in SSR applications?",
-    "explanation": "The UI appears visually loaded, but buttons and inputs fail to respond because client JavaScript is still hydrating.",
+    "prompt": "A server-rendered page shows its content quickly, but the first tap on a button does nothing. Why?",
+    "explanation": "Until hydration has run and attached the event handlers, the page looks ready but cannot respond.",
     "options": [
       {
         "id": "a",
@@ -4032,24 +4032,24 @@
     "topic": "rendering-architectures",
     "lesson": "csr-ssr-ssg",
     "type": "single-choice",
-    "prompt": "What is the primary operational advantage of Client-Side Rendering (CSR)?",
-    "explanation": "CSR allows simple, cheap hosting on static edge storage (S3, CDN) without requiring active Node/Edge server compute.",
+    "prompt": "What is a strength of client-side rendering?",
+    "explanation": "CSR is slow to show the first content, but once the app is loaded, moving between views only needs data.",
     "options": [
       {
         "id": "a",
-        "text": "Instantaneous First Contentful Paint on cold visits"
+        "text": "The content appears before any JavaScript runs"
       },
       {
         "id": "b",
-        "text": "Inexpensive, highly scalable static file hosting with no server compute required"
+        "text": "Later navigations inside the app can be fast, because only data needs to be fetched"
       },
       {
         "id": "c",
-        "text": "Zero JavaScript downloaded by client"
+        "text": "It ships no JavaScript"
       },
       {
         "id": "d",
-        "text": "Automatic elimination of all layout shifts"
+        "text": "It removes all layout shifts"
       }
     ],
     "answer": "b"
@@ -4617,6 +4617,303 @@
       {
         "id": "d",
         "text": "JavaScript stops working"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "cache-control-01",
+    "topic": "http-caching",
+    "lesson": "cache-control",
+    "type": "single-choice",
+    "prompt": "On the café test server, what happened to the fingerprinted script (max-age=31536000, immutable) on a second visit?",
+    "explanation": "A fresh response is reused without contacting the server. Only the no-cache HTML was revalidated.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It was downloaded again"
+      },
+      {
+        "id": "b",
+        "text": "It was revalidated with a 304"
+      },
+      {
+        "id": "c",
+        "text": "It was not requested at all; transfer size 0"
+      },
+      {
+        "id": "d",
+        "text": "It was blocked"
+      }
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "caching-strategy-01",
+    "topic": "http-caching",
+    "lesson": "caching-strategy",
+    "type": "single-choice",
+    "prompt": "Which header on a page keeps it out of the back/forward cache in browsers today?",
+    "explanation": "web.dev: browsers have chosen not to put no-store pages in the bfcache. no-cache and max-age=0 do not have this effect.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cache-Control: no-cache"
+      },
+      {
+        "id": "b",
+        "text": "Cache-Control: no-store"
+      },
+      {
+        "id": "c",
+        "text": "Cache-Control: max-age=0"
+      },
+      {
+        "id": "d",
+        "text": "ETag"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "prefetch-and-speculation-rules-01",
+    "topic": "resource-hints",
+    "lesson": "prefetch-and-speculation-rules",
+    "type": "single-choice",
+    "prompt": "Which link should never be prefetched or prerendered?",
+    "explanation": "A speculative request must be safe even if nobody clicks. Prefetching /logout could log the visitor out.",
+    "options": [
+      {
+        "id": "a",
+        "text": "/menu"
+      },
+      {
+        "id": "b",
+        "text": "/blog/latte-art"
+      },
+      {
+        "id": "c",
+        "text": "/logout"
+      },
+      {
+        "id": "d",
+        "text": "/about"
+      }
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "service-worker-lifecycle-01",
+    "topic": "service-workers",
+    "lesson": "service-worker-lifecycle",
+    "type": "single-choice",
+    "prompt": "Right after a page registers a new service worker and it activates, is that same page controlled by it?",
+    "explanation": "On the café test page, navigator.serviceWorker.controller was null until a reload.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, immediately"
+      },
+      {
+        "id": "b",
+        "text": "No; requests go through the worker from the next navigation, unless clients.claim() is used"
+      },
+      {
+        "id": "c",
+        "text": "Only after 24 hours"
+      },
+      {
+        "id": "d",
+        "text": "Only on HTTPS"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "service-worker-lifecycle-02",
+    "topic": "service-workers",
+    "lesson": "service-worker-lifecycle",
+    "type": "single-choice",
+    "prompt": "You deploy a new sw.js and reload the open tab. What state is the new version in?",
+    "explanation": "A new version waits until no page uses the old one. On the test page, version 2 was \"installed\" and waiting while version 1 stayed active.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Active"
+      },
+      {
+        "id": "b",
+        "text": "Waiting (installed), because the old version still controls a page"
+      },
+      {
+        "id": "c",
+        "text": "Deleted"
+      },
+      {
+        "id": "d",
+        "text": "Redundant"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "web-vitals-library-01",
+    "topic": "rum",
+    "lesson": "web-vitals-library",
+    "type": "single-choice",
+    "prompt": "Which import gives you the LCP element and the four LCP phases for each visit?",
+    "explanation": "The attribution build adds an attribution object: in version 5, target, timeToFirstByte, resourceLoadDelay, resourceLoadDuration and elementRenderDelay.",
+    "options": [
+      {
+        "id": "a",
+        "text": "import { onLCP } from 'web-vitals'"
+      },
+      {
+        "id": "b",
+        "text": "import { onLCP } from 'web-vitals/attribution'"
+      },
+      {
+        "id": "c",
+        "text": "import { lcp } from 'lighthouse'"
+      },
+      {
+        "id": "d",
+        "text": "PerformanceObserver only"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "web-vitals-library-02",
+    "topic": "rum",
+    "lesson": "web-vitals-library",
+    "type": "single-choice",
+    "prompt": "When does onINP usually report its value?",
+    "explanation": "The README says CLS and INP should be reported whenever the page becomes hidden. INP is not reported at all without an interaction.",
+    "options": [
+      {
+        "id": "a",
+        "text": "As soon as the page loads"
+      },
+      {
+        "id": "b",
+        "text": "When the page becomes hidden, because only then is the slowest interaction known"
+      },
+      {
+        "id": "c",
+        "text": "Every second"
+      },
+      {
+        "id": "d",
+        "text": "Only in Lighthouse"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "field-data-segments-01",
+    "topic": "rum",
+    "lesson": "field-data-segments",
+    "type": "single-choice",
+    "prompt": "Why can a segment with only 40 visits be misleading?",
+    "explanation": "Small samples are noisy. Trust segments with enough visits, and combine rare ones.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its 75th percentile jumps around from day to day"
+      },
+      {
+        "id": "b",
+        "text": "Small segments are always faster"
+      },
+      {
+        "id": "c",
+        "text": "CrUX deletes small segments"
+      },
+      {
+        "id": "d",
+        "text": "Percentiles need exactly 100 visits"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "audit-workflow-01",
+    "topic": "audits",
+    "lesson": "audit-workflow",
+    "type": "single-choice",
+    "prompt": "A fix improves LCP in the lab. When is the audit item done?",
+    "explanation": "Lab improvements must show up for real visitors; RUM shows it within days, CrUX within about 28 days.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Immediately"
+      },
+      {
+        "id": "b",
+        "text": "When field data shows the improvement and a budget protects it"
+      },
+      {
+        "id": "c",
+        "text": "When Lighthouse shows 100"
+      },
+      {
+        "id": "d",
+        "text": "When the report is sent"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "project-audit-report-01",
+    "topic": "audits",
+    "lesson": "project-audit-report",
+    "type": "single-choice",
+    "prompt": "On the finished café server, what did a return visit download?",
+    "explanation": "Fingerprinted files were fresh for a year and reused without a request. The HTML (no-cache) was fetched again; with an ETag it would be a 304.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every file again"
+      },
+      {
+        "id": "b",
+        "text": "Only the HTML; CSS, script and photo had transfer size 0"
+      },
+      {
+        "id": "c",
+        "text": "Nothing at all"
+      },
+      {
+        "id": "d",
+        "text": "Only the photo"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "project-audit-report-02",
+    "topic": "audits",
+    "lesson": "project-audit-report",
+    "type": "single-choice",
+    "prompt": "What should every finding in an audit report contain?",
+    "explanation": "Evidence makes the finding credible, the fix makes it actionable, and the verification step proves it in the field.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Lighthouse screenshot only"
+      },
+      {
+        "id": "b",
+        "text": "What is wrong, the evidence, the fix, and how to verify it"
+      },
+      {
+        "id": "c",
+        "text": "The name of the developer who caused it"
+      },
+      {
+        "id": "d",
+        "text": "A score out of 100"
       }
     ],
     "answer": "b"
