@@ -448,7 +448,7 @@
     "lesson": "dynamic-content-and-animations",
     "type": "single-choice",
     "prompt": "Which pair of properties can typically be animated at the composite step, without forcing layout or paint?",
-    "explanation": "transform and opacity can usually be handled by the compositor (often on the GPU) without re-running layout or paint, so they animate smoothly.",
+    "explanation": "transform and opacity can usually be handled at the composite step, without redoing layout or paint, so they animate smoothly and cause no layout shift.",
     "options": [
       {
         "id": "a",
@@ -1235,7 +1235,7 @@
     "lesson": "lcp-phases",
     "type": "ordering",
     "prompt": "Order the four phases that make up LCP.",
-    "explanation": "LCP = TTFB + resource load delay + resource load time + element render delay. Diagnosing which phase dominates points you to the right fix.",
+    "explanation": "LCP = TTFB + resource load delay + resource load duration + element render delay, with no gap or overlap.",
     "answer": [
       "ttfb",
       "delay",
@@ -1253,7 +1253,7 @@
       },
       {
         "id": "loadtime",
-        "text": "Resource load time (the LCP resource downloads)"
+        "text": "Resource load duration (the LCP resource downloads)"
       },
       {
         "id": "render",
@@ -1294,7 +1294,7 @@
     "lesson": "lcp-phases",
     "type": "match-pair",
     "prompt": "Match each slow LCP phase to the fix that targets it.",
-    "explanation": "Each phase has a matching fix: CDN for TTFB, early discovery/preload for load delay, image optimization for load time, and removing render-blocking resources for render delay.",
+    "explanation": "Each part has its own fix: a CDN for TTFB, early discovery for load delay, smaller images for load duration, and removing render-blocking files for render delay.",
     "pairs": [
       {
         "left": "Slow TTFB",
@@ -1305,7 +1305,7 @@
         "right": "Preload the image and make it discoverable in the HTML"
       },
       {
-        "left": "Resource load time",
+        "left": "Resource load duration",
         "right": "Use a modern format and correct dimensions"
       },
       {
@@ -1364,7 +1364,7 @@
     "lesson": "lcp-phases",
     "type": "single-choice",
     "prompt": "If the LCP element is a block of text, what most commonly delays it?",
-    "explanation": "For text LCP the 'resource' is effectively the font and CSS, so a slow web font or render-blocking CSS delays the text from painting.",
+    "explanation": "Text in a system font needs no resource, so it waits only for TTFB and render delay: render-blocking CSS, or a web font that hides the text.",
     "options": [
       {
         "id": "a",
@@ -1415,7 +1415,7 @@
   {
     "id": "optimizing-vitals-08",
     "topic": "layout-stability",
-    "lesson": "layout-shifts",
+    "lesson": "dynamic-content-and-animations",
     "type": "single-choice",
     "prompt": "Which layout shifts do NOT count toward CLS?",
     "explanation": "Shifts within 500 ms of a user interaction are flagged hadRecentInput and treated as expected (e.g. opening an accordion you clicked), so they're excluded from CLS.",
@@ -1472,8 +1472,8 @@
   },
   {
     "id": "optimizing-vitals-10",
-    "topic": "fonts",
-    "lesson": "fallback-fonts",
+    "topic": "layout-stability",
+    "lesson": "layout-shifts",
     "type": "fill-blank",
     "prompt": "The CSS property that reserves space for a box in a given width:height ratio (e.g. 16 / 9) is ____.",
     "explanation": "CSS aspect-ratio reserves correctly proportioned space for elements without an intrinsic size, such as video embeds, preventing a shift when they load.",
@@ -1547,11 +1547,11 @@
   },
   {
     "id": "optimizing-vitals-13",
-    "topic": "interactions",
-    "lesson": "input-delay",
+    "topic": "core-web-vitals",
+    "lesson": "interaction-to-next-paint",
     "type": "single-choice",
     "prompt": "What does INP measure?",
-    "explanation": "INP (Interaction to Next Paint) is the responsiveness vital: it measures the latency from an interaction to the next visual update, reporting near the worst interaction of the visit.",
+    "explanation": "INP measures the time from a click, tap or key press until the next frame is painted, for one of the slowest interactions of a visit.",
     "options": [
       {
         "id": "a",
@@ -1596,11 +1596,11 @@
   },
   {
     "id": "optimizing-vitals-15",
-    "topic": "interactions",
-    "lesson": "event-handlers-and-presentation-delay",
+    "topic": "main-thread",
+    "lesson": "event-loop-and-long-tasks",
     "type": "fill-blank",
     "prompt": "Main-thread work that runs for more than 50 ms and blocks the page from responding is called a ____ task.",
-    "explanation": "A long task exceeds 50 ms on the main thread. Because JavaScript is single-threaded there, a long task blocks input until it finishes — the main cause of input delay.",
+    "explanation": "web.dev calls any task over 50 ms a long task. While it runs, input and rendering wait.",
     "answer": [
       "long",
       "long task"
@@ -1608,8 +1608,8 @@
   },
   {
     "id": "optimizing-vitals-16",
-    "topic": "main-thread",
-    "lesson": "yielding",
+    "topic": "interactions",
+    "lesson": "input-delay",
     "type": "multiple-choice",
     "prompt": "Which techniques help reduce INP? Select all that apply.",
     "explanation": "Breaking up tasks, deferring non-urgent work, and debouncing all keep interactions cheap. Doing everything synchronously in the handler inflates processing time and delays the response.",
@@ -1822,32 +1822,27 @@
   {
     "id": "media-and-fonts-06",
     "topic": "images",
-    "lesson": "image-formats",
-    "type": "ordering",
-    "prompt": "Order the steps to prepare an optimized photo for the web.",
-    "explanation": "Pick the format, produce right-sized variants, compress, then write markup that reserves space and sets loading/priority appropriately.",
-    "answer": [
-      "format",
-      "resize",
-      "compress",
-      "markup"
-    ],
-    "items": [
+    "lesson": "responsive-images",
+    "type": "single-choice",
+    "prompt": "A phone 375 CSS pixels wide with a device pixel ratio of 2 loads <img srcset=\"a-400.png 400w, a-800.png 800w, a-1200.png 1200w\" sizes=\"100vw\">. Which file did Chrome download in the café test?",
+    "explanation": "The slot needs 375 × 2 = 750 pixels, so the browser took the next larger file, 800w, and downloaded only that one.",
+    "answer": "b",
+    "options": [
       {
-        "id": "format",
-        "text": "Choose an efficient format (AVIF/WebP with fallback)"
+        "id": "a",
+        "text": "a-400.png"
       },
       {
-        "id": "resize",
-        "text": "Generate the sizes actually needed (responsive)"
+        "id": "b",
+        "text": "a-800.png"
       },
       {
-        "id": "compress",
-        "text": "Compress to a sensible quality"
+        "id": "c",
+        "text": "a-1200.png"
       },
       {
-        "id": "markup",
-        "text": "Add width/height and the right loading/priority attributes"
+        "id": "d",
+        "text": "All three"
       }
     ]
   },
@@ -1884,23 +1879,23 @@
     "lesson": "font-loading",
     "type": "match-pair",
     "prompt": "Match each font-display value to its behaviour.",
-    "explanation": "block risks invisible text; swap avoids invisible text but can reflow; optional avoids the shift; fallback is a compromise between them.",
+    "explanation": "block hides text; swap shows it and always swaps; fallback limits the swap window; optional skips the swap if the font is late, so it avoids swap shifts.",
     "pairs": [
       {
         "left": "block",
-        "right": "Hide text briefly (FOIT), then swap in the web font"
+        "right": "Hide text for up to about 3 s, then swap"
       },
       {
         "left": "swap",
-        "right": "Show the fallback immediately, then swap (FOUT)"
+        "right": "Show the fallback at once, swap whenever the font arrives"
       },
       {
         "left": "optional",
-        "right": "Use the fallback and keep it if the font is slow (best for CLS)"
+        "right": "Use the web font only if it is ready almost at once"
       },
       {
         "left": "fallback",
-        "right": "Very short block, short swap window, else keep the fallback"
+        "right": "Short hidden period, swap only within about 3 s"
       }
     ]
   },
@@ -1973,38 +1968,6 @@
       }
     ],
     "answer": "a"
-  },
-  {
-    "id": "media-and-fonts-12",
-    "topic": "fonts",
-    "lesson": "font-loading",
-    "type": "ordering",
-    "prompt": "Order the steps to add a web font with good performance.",
-    "explanation": "Prepare an efficient, subset WOFF2; declare it with a chosen font-display; preload the critical one (with crossorigin); and stabilize the swap with matched fallback metrics.",
-    "answer": [
-      "format",
-      "face",
-      "preload",
-      "fallback"
-    ],
-    "items": [
-      {
-        "id": "format",
-        "text": "Choose WOFF2 and subset it to needed glyphs"
-      },
-      {
-        "id": "face",
-        "text": "Declare @font-face with a font-display value"
-      },
-      {
-        "id": "preload",
-        "text": "Preload the critical font with crossorigin"
-      },
-      {
-        "id": "fallback",
-        "text": "Add a metric-matched fallback to reduce swap shift"
-      }
-    ]
   },
   {
     "id": "caching-and-compression-01",
@@ -2260,8 +2223,8 @@
   },
   {
     "id": "caching-and-compression-11",
-    "topic": "bundles",
-    "lesson": "bundle-size",
+    "topic": "delivery",
+    "lesson": "compression",
     "type": "match-pair",
     "prompt": "Match each term to what it is.",
     "explanation": "Minification is a build step, compression is a transfer step, and the two encoding headers negotiate which algorithm is used.",
@@ -2575,8 +2538,8 @@
   },
   {
     "id": "javascript-performance-06",
-    "topic": "bundles",
-    "lesson": "bundle-size",
+    "topic": "rendering-architectures",
+    "lesson": "hydration",
     "type": "match-pair",
     "prompt": "Match each term to its meaning.",
     "explanation": "Code splitting and tree shaking reduce shipped JS; polyfills add features for old browsers; hydration is main-thread work that can hurt INP.",
@@ -2672,15 +2635,15 @@
     "lesson": "yielding",
     "type": "match-pair",
     "prompt": "Match each tool to its best use.",
-    "explanation": "rAF aligns with the frame, rIC uses idle time, a Web Worker offloads computation, and postMessage is how they communicate.",
+    "explanation": "rAF runs before the next frame, scheduler.yield() yields and then continues first, a worker runs work on another thread, and postMessage carries data between them.",
     "pairs": [
       {
         "left": "requestAnimationFrame",
-        "right": "Visual updates just before the next paint"
+        "right": "Run code just before the next frame is painted"
       },
       {
-        "left": "requestIdleCallback",
-        "right": "Low-priority background work during idle time"
+        "left": "scheduler.yield()",
+        "right": "Continue your work in a new task, ahead of other queued tasks"
       },
       {
         "left": "Web Worker",
@@ -2721,38 +2684,6 @@
       "a",
       "b",
       "c"
-    ]
-  },
-  {
-    "id": "javascript-performance-12",
-    "topic": "interactions",
-    "lesson": "event-handlers-and-presentation-delay",
-    "type": "ordering",
-    "prompt": "Order the steps to fix a resize handler that thrashes layout.",
-    "explanation": "Batch reads then writes to avoid forced reflows, align the update to the frame with rAF, and throttle so it runs at most once per frame.",
-    "answer": [
-      "reads",
-      "writes",
-      "raf",
-      "throttle"
-    ],
-    "items": [
-      {
-        "id": "reads",
-        "text": "Collect all layout reads first"
-      },
-      {
-        "id": "writes",
-        "text": "Then perform all the writes"
-      },
-      {
-        "id": "raf",
-        "text": "Run the update inside requestAnimationFrame"
-      },
-      {
-        "id": "throttle",
-        "text": "Throttle so it runs at most once per frame"
-      }
     ]
   },
   {
@@ -3624,8 +3555,8 @@
   },
   {
     "id": "monitoring-and-auditing-16",
-    "topic": "bundles",
-    "lesson": "project-faster-cafe-page",
+    "topic": "audits",
+    "lesson": "audit-workflow",
     "type": "match-pair",
     "prompt": "Match each audit finding to the fix that addresses it.",
     "explanation": "Each finding maps to a specific technique from the course — the heart of a good audit is matching the fix to the cause.",
@@ -3681,8 +3612,8 @@
   },
   {
     "id": "monitoring-and-auditing-18",
-    "topic": "bundles",
-    "lesson": "project-faster-cafe-page",
+    "topic": "budgets",
+    "lesson": "budgets-in-ci",
     "type": "fill-blank",
     "prompt": "To keep an optimization from regressing, enforce a performance ____ in CI (and keep RUM running).",
     "explanation": "A performance budget enforced in CI fails a pull request that breaches a limit, and ongoing RUM confirms the field stays healthy — together they guard the win.",
@@ -4284,5 +4215,410 @@
       }
     ],
     "answer": "c"
+  },
+  {
+    "id": "image-formats-01",
+    "topic": "images",
+    "lesson": "image-formats",
+    "type": "single-choice",
+    "prompt": "What does decoding=\"async\" on an <img> tell the browser?",
+    "explanation": "decoding is a hint about decompressing the image into pixels. async means the next paint need not wait for it.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Download the image later"
+      },
+      {
+        "id": "b",
+        "text": "The next paint does not have to wait for this image to be decoded"
+      },
+      {
+        "id": "c",
+        "text": "Convert the image to AVIF"
+      },
+      {
+        "id": "d",
+        "text": "Load the image in a web worker"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "responsive-images-01",
+    "topic": "images",
+    "lesson": "responsive-images",
+    "type": "single-choice",
+    "prompt": "Why must a lazy-loaded image have width and height?",
+    "explanation": "An unsized image is laid out with zero height until it loads, which shifts content and confuses the distance check.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Otherwise it takes no space, shifts the page when it loads, and the browser cannot tell when it is near the screen"
+      },
+      {
+        "id": "b",
+        "text": "Lazy loading only works on square images"
+      },
+      {
+        "id": "c",
+        "text": "Without them the image is downloaded twice"
+      },
+      {
+        "id": "d",
+        "text": "They make the file smaller"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "font-loading-01",
+    "topic": "fonts",
+    "lesson": "font-loading",
+    "type": "single-choice",
+    "prompt": "When does the browser start downloading a web font declared with @font-face?",
+    "explanation": "The rule alone downloads nothing. The font is fetched once the CSS has arrived and an element needs it, which is why fonts start late.",
+    "options": [
+      {
+        "id": "a",
+        "text": "As soon as it reads the @font-face rule"
+      },
+      {
+        "id": "b",
+        "text": "Only when a rendered element uses that font"
+      },
+      {
+        "id": "c",
+        "text": "After the load event"
+      },
+      {
+        "id": "d",
+        "text": "Only when the user scrolls"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "fallback-fonts-01",
+    "topic": "fonts",
+    "lesson": "fallback-fonts",
+    "type": "single-choice",
+    "prompt": "What does size-adjust do in an @font-face rule for a fallback font?",
+    "explanation": "size-adjust scales the fallback font so its characters take about the same width as the web font, which reduces the shift when they swap.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Changes the font-size of every element"
+      },
+      {
+        "id": "b",
+        "text": "Scales the glyphs and metrics of that font by a percentage"
+      },
+      {
+        "id": "c",
+        "text": "Downloads a smaller font file"
+      },
+      {
+        "id": "d",
+        "text": "Delays the font swap"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "fallback-fonts-02",
+    "topic": "fonts",
+    "lesson": "fallback-fonts",
+    "type": "single-choice",
+    "prompt": "With font-display: optional, what happens on a first visit when the web font arrives late?",
+    "explanation": "optional uses the web font only if it is ready almost at once. Otherwise the fallback stays; later visits usually get the font from the cache.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Text stays invisible until the font arrives"
+      },
+      {
+        "id": "b",
+        "text": "The page keeps the fallback font, so there is no swap and no shift"
+      },
+      {
+        "id": "c",
+        "text": "The page reloads"
+      },
+      {
+        "id": "d",
+        "text": "The browser swaps after 3 seconds"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "dynamic-content-and-animations-01",
+    "topic": "layout-stability",
+    "lesson": "dynamic-content-and-animations",
+    "type": "single-choice",
+    "prompt": "On the café test page, a message was moved down 40 px with top in one version and with transform: translateY(40px) in another. What was measured?",
+    "explanation": "top changes the layout position, so moved content counts as shifted. transform moves the element at the composite step only.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both caused a layout shift"
+      },
+      {
+        "id": "b",
+        "text": "top caused a layout shift (0.0066); transform caused none"
+      },
+      {
+        "id": "c",
+        "text": "transform caused a shift; top did not"
+      },
+      {
+        "id": "d",
+        "text": "Neither caused a shift"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "yielding-01",
+    "topic": "main-thread",
+    "lesson": "yielding",
+    "type": "single-choice",
+    "prompt": "A function queues another task, then yields with await scheduler.yield() and continues. In which order did Chrome run the work?",
+    "explanation": "scheduler.yield() lets input and rendering in, then continues your work before other queued tasks. With setTimeout the order was part 1, other task, part 2.",
+    "options": [
+      {
+        "id": "a",
+        "text": "part 1, other task, part 2"
+      },
+      {
+        "id": "b",
+        "text": "part 1, part 2, other task"
+      },
+      {
+        "id": "c",
+        "text": "other task, part 1, part 2"
+      },
+      {
+        "id": "d",
+        "text": "The order is random"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "yielding-02",
+    "topic": "main-thread",
+    "lesson": "yielding",
+    "type": "single-choice",
+    "prompt": "Why does await Promise.resolve() not give the main thread back?",
+    "explanation": "Microtasks run before the next task and before rendering. Only a new task, from setTimeout or scheduler.yield(), lets other work in.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The code after it runs as a microtask in the same turn, before input or rendering"
+      },
+      {
+        "id": "b",
+        "text": "Promises always run in a worker"
+      },
+      {
+        "id": "c",
+        "text": "It waits 50 ms"
+      },
+      {
+        "id": "d",
+        "text": "It cancels the task"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "input-delay-01",
+    "topic": "interactions",
+    "lesson": "input-delay",
+    "type": "single-choice",
+    "prompt": "A click handler takes 5 ms, but the interaction has an input delay of 300 ms. What is the likely cause?",
+    "explanation": "Input delay is the wait before the handler starts. It is caused by whatever was already running on the main thread.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The click handler is too slow"
+      },
+      {
+        "id": "b",
+        "text": "Another long task was running when the tap arrived"
+      },
+      {
+        "id": "c",
+        "text": "The DOM is too small"
+      },
+      {
+        "id": "d",
+        "text": "The image format"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "event-handlers-and-presentation-delay-01",
+    "topic": "interactions",
+    "lesson": "event-handlers-and-presentation-delay",
+    "type": "single-choice",
+    "prompt": "In the click handler, why wrap the analytics call in requestAnimationFrame plus setTimeout?",
+    "explanation": "rAF runs just before the next frame; the setTimeout inside queues a task after it. The basket count is painted without waiting for the analytics.",
+    "options": [
+      {
+        "id": "a",
+        "text": "To make the analytics request faster"
+      },
+      {
+        "id": "b",
+        "text": "So it runs in a task after the next frame, and the visible change is painted first"
+      },
+      {
+        "id": "c",
+        "text": "To run it in a web worker"
+      },
+      {
+        "id": "d",
+        "text": "So it runs before the visible change"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "event-handlers-and-presentation-delay-02",
+    "topic": "interactions",
+    "lesson": "event-handlers-and-presentation-delay",
+    "type": "single-choice",
+    "prompt": "On the café test page, a loop over 300 items read offsetWidth and wrote a width on every step. How did it compare with reading once before the loop?",
+    "explanation": "Reading a layout value after a style write forces layout each time. Reading once, then only writing, avoids it.",
+    "options": [
+      {
+        "id": "a",
+        "text": "About the same"
+      },
+      {
+        "id": "b",
+        "text": "About 60–72 ms against about 1.2–1.8 ms"
+      },
+      {
+        "id": "c",
+        "text": "The batched version was slower"
+      },
+      {
+        "id": "d",
+        "text": "Both took over a second"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "code-splitting-01",
+    "topic": "bundles",
+    "lesson": "code-splitting",
+    "type": "single-choice",
+    "prompt": "What does a bundler do with import('./chat.js') when splitting is on?",
+    "explanation": "esbuild produced a separate chat-<hash>.js chunk, requested only when the click handler ran import().",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inlines chat.js into the main bundle"
+      },
+      {
+        "id": "b",
+        "text": "Puts chat.js and what only it uses into a separate chunk, loaded when the import() runs"
+      },
+      {
+        "id": "c",
+        "text": "Deletes chat.js"
+      },
+      {
+        "id": "d",
+        "text": "Loads chat.js before the page starts"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "code-splitting-02",
+    "topic": "bundles",
+    "lesson": "code-splitting",
+    "type": "single-choice",
+    "prompt": "Why not split out the code for the \"Add to order\" button?",
+    "explanation": "A split feature downloads when first used. For a feature most visitors use right away, that adds a delay to the most important interaction.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Buttons cannot be split"
+      },
+      {
+        "id": "b",
+        "text": "Everyone uses it, so everyone would wait for an extra round trip on their first tap"
+      },
+      {
+        "id": "c",
+        "text": "It would make the bundle larger"
+      },
+      {
+        "id": "d",
+        "text": "Split code cannot be cached"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "bundle-size-01",
+    "topic": "bundles",
+    "lesson": "bundle-size",
+    "type": "single-choice",
+    "prompt": "The same helper file was bundled once as an ES module and once as CommonJS. Why was the CommonJS bundle 1079 bytes instead of 167?",
+    "explanation": "Tree shaking needs static import and export. With require() and module.exports the bundler keeps everything.",
+    "options": [
+      {
+        "id": "a",
+        "text": "CommonJS adds comments"
+      },
+      {
+        "id": "b",
+        "text": "The bundler could not tell which exports were used, so it kept all four functions"
+      },
+      {
+        "id": "c",
+        "text": "CommonJS files are not minified"
+      },
+      {
+        "id": "d",
+        "text": "ES modules are compressed"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "bundle-size-02",
+    "topic": "bundles",
+    "lesson": "bundle-size",
+    "type": "single-choice",
+    "prompt": "What goes wrong with \"sideEffects\": false in a package that imports CSS files?",
+    "explanation": "sideEffects: false says no file does anything when imported. CSS imports do, so list them: \"sideEffects\": [\"**/*.css\"].",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing"
+      },
+      {
+        "id": "b",
+        "text": "The bundler may drop the CSS imports, so the styles disappear"
+      },
+      {
+        "id": "c",
+        "text": "The CSS is loaded twice"
+      },
+      {
+        "id": "d",
+        "text": "JavaScript stops working"
+      }
+    ],
+    "answer": "b"
   }
 ]

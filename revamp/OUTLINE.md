@@ -62,7 +62,7 @@ _Making the biggest thing on the screen appear sooner._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 6.1 | **The four phases of LCP** | `lcp-phases` | Concept | TTFB, load delay, load time, render delay; finding the LCP element; text LCP. | `identifying-the-lcp-element`, `the-four-phases-of-lcp`, `optimizing-text-lcp` | ⬜ |
+| 6.1 | **The four phases of LCP** | `lcp-phases` | Concept | TTFB, load delay, load time, render delay; finding the LCP element; text LCP. | `identifying-the-lcp-element`, `the-four-phases-of-lcp`, `optimizing-text-lcp` | ✅ |
 | 6.2 | **LCP resource priority** | `lcp-resource-priority` | How-to | Making the hero image start early: discoverable in HTML, `fetchpriority="high"`, preload when needed, never lazy-loading it. | `prioritizing-the-lcp-resource`, `fetchpriority-attribute`, `never-lazy-load-lcp` | ✅ |
 
 ### 7. Images
@@ -71,8 +71,8 @@ _Picking the right image format and size for every screen._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 7.1 | **Image formats and compression** | `image-formats` | Concept | JPEG, PNG, WebP, AVIF, SVG; quality settings; decoding cost. | `modern-image-formats`, `image-decoding-and-compression` | ⬜ |
-| 7.2 | **Responsive images** | `responsive-images` | How-to | `srcset`, `sizes`, `<picture>` for art direction, and native lazy loading for images below the fold. | `responsive-images-srcset-sizes`, `the-picture-element-art-direction`, `native-lazy-loading` | ⬜ |
+| 7.1 | **Image formats and compression** | `image-formats` | Concept | JPEG, PNG, WebP, AVIF, SVG; quality settings; decoding cost. | `modern-image-formats`, `image-decoding-and-compression` | ✅ |
+| 7.2 | **Responsive images** | `responsive-images` | How-to | `srcset`, `sizes`, `<picture>` for art direction, and native lazy loading for images below the fold. | `responsive-images-srcset-sizes`, `the-picture-element-art-direction`, `native-lazy-loading` | ✅ |
 
 ### 8. Web fonts
 
@@ -80,8 +80,8 @@ _Loading web fonts quickly without making text jump._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 8.1 | **Font loading** | `font-loading` | How-to | How a browser finds and loads a font, `font-display`, WOFF2, subsetting, preloading the one font that matters. | `font-display-strategies`, `shipping-woff2`, `font-subsetting`, `preloading-critical-fonts` | ⬜ |
-| 8.2 | **Fallback fonts** | `fallback-fonts` | Fix it | Why swapping fonts shifts text, and metric overrides (`size-adjust`, `ascent-override` ...) that stop it. | `font-fallback-metric-overrides`, `preventing-font-layout-shifts` | ⬜ |
+| 8.1 | **Font loading** | `font-loading` | How-to | How a browser finds and loads a font, `font-display`, WOFF2, subsetting, preloading the one font that matters. | `font-display-strategies`, `shipping-woff2`, `font-subsetting`, `preloading-critical-fonts` | ✅ |
+| 8.2 | **Fallback fonts** | `fallback-fonts` | Fix it | Why swapping fonts shifts text, and metric overrides (`size-adjust`, `ascent-override` ...) that stop it. | `font-fallback-metric-overrides`, `preventing-font-layout-shifts` | ✅ |
 
 ### 9. Layout stability
 
@@ -89,8 +89,8 @@ _Stopping content from moving while people read and tap._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 9.1 | **Layout shifts** | `layout-shifts` | Fix it | Finding what moved and why; `width`/`height` and `aspect-ratio` on images and embeds. | `anatomy-of-a-layout-shift`, `setting-explicit-image-dimensions` | ⬜ |
-| 9.2 | **Dynamic content and animations** | `dynamic-content-and-animations` | How-to | Reserving space for the late opening-hours banner and ads; animating with `transform`/`opacity` instead of layout properties. | `reserving-space-for-dynamic-content`, `shift-free-css-animations` | ⬜ |
+| 9.1 | **Layout shifts** | `layout-shifts` | Fix it | Finding what moved and why; `width`/`height` and `aspect-ratio` on images and embeds. | `anatomy-of-a-layout-shift`, `setting-explicit-image-dimensions` | ✅ |
+| 9.2 | **Dynamic content and animations** | `dynamic-content-and-animations` | How-to | Reserving space for the late opening-hours banner and ads; animating with `transform`/`opacity` instead of layout properties. | `reserving-space-for-dynamic-content`, `shift-free-css-animations` | ✅ |
 
 ### 10. The main thread
 
@@ -98,10 +98,10 @@ _The single thread that runs your JavaScript, and how to keep it free._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 10.1 | **The event loop and long tasks** | `event-loop-and-long-tasks` | Concept | One main thread, tasks, the 50 ms long task; finding them in the Performance panel. | `the-single-threaded-event-loop`, `identifying-long-tasks` | ⬜ |
-| 10.2 | **The cost of JavaScript** | `javascript-cost` | Concept | Download, parse, compile, execute; why the same bytes of JS cost more than an image. | `the-javascript-cost-model` | ⬜ |
-| 10.3 | **Yielding** | `yielding` | How-to | Breaking up long tasks: `setTimeout`, `scheduler.yield()`, and what each does to task order. | `yielding-to-the-main-thread`, `scheduling-with-scheduler-yield` | ⬜ |
-| 10.4 | **Web workers** | `web-workers` | How-to | Moving heavy work off the main thread; what a worker can and cannot touch. | `offloading-to-web-workers` | ⬜ |
+| 10.1 | **The event loop and long tasks** | `event-loop-and-long-tasks` | Concept | One main thread, tasks, the 50 ms long task; finding them in the Performance panel. | `the-single-threaded-event-loop`, `identifying-long-tasks` | ✅ |
+| 10.2 | **The cost of JavaScript** | `javascript-cost` | Concept | Download, parse, compile, execute; why the same bytes of JS cost more than an image. | `the-javascript-cost-model` | ✅ |
+| 10.3 | **Yielding** | `yielding` | How-to | Breaking up long tasks: `setTimeout`, `scheduler.yield()`, and what each does to task order. | `yielding-to-the-main-thread`, `scheduling-with-scheduler-yield` | ✅ |
+| 10.4 | **Web workers** | `web-workers` | How-to | Moving heavy work off the main thread; what a worker can and cannot touch. | `offloading-to-web-workers` | ✅ |
 
 ### 11. Interaction responsiveness
 
@@ -109,8 +109,8 @@ _Making clicks and taps show a result quickly._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 11.1 | **Input delay** | `input-delay` | Concept | The three parts of an interaction (input delay, processing, presentation); why the page is busy when the user clicks. | `anatomy-of-an-interaction`, `reducing-input-delay` | ⬜ |
-| 11.2 | **Event handlers and presentation delay** | `event-handlers-and-presentation-delay` | Fix it | Making the "Add to order" click fast: do the visible update first, defer the rest, avoid layout thrashing, keep the DOM small. | `optimizing-event-handlers`, `minimizing-presentation-delay`, `avoiding-layout-thrashing` | ⬜ |
+| 11.1 | **Input delay** | `input-delay` | Concept | The three parts of an interaction (input delay, processing, presentation); why the page is busy when the user clicks. | `anatomy-of-an-interaction`, `reducing-input-delay` | ✅ |
+| 11.2 | **Event handlers and presentation delay** | `event-handlers-and-presentation-delay` | Fix it | Making the "Add to order" click fast: do the visible update first, defer the rest, avoid layout thrashing, keep the DOM small. | `optimizing-event-handlers`, `minimizing-presentation-delay`, `avoiding-layout-thrashing` | ✅ |
 
 ### 12. JavaScript bundles
 
@@ -118,9 +118,9 @@ _Sending less JavaScript, and only when it is needed._
 
 | # | Lesson | Slug | Kind | Content | Aliases (old slugs) | Status |
 |---|---|---|---|---|---|---|
-| 12.1 | **Code splitting** | `code-splitting` | How-to | `import()` and loading code only when a feature is used. | `code-splitting-with-dynamic-import` | ⬜ |
-| 12.2 | **Bundle size** | `bundle-size` | How-to | Tree shaking, minification, auditing dependencies, dropping legacy polyfills. | `tree-shaking-dead-code`, `build-time-minification`, `auditing-bundle-dependencies`, `removing-legacy-polyfills` | ⬜ |
-| 12.3 | **Project: a faster café page** | `project-faster-cafe-page` | Project | Apply chapters 6–12 to the café page, then measure again and compare with lesson 5.4. | `fixing-core-vitals-in-practice`, `fixing-the-critical-path-in-practice` | ⬜ |
+| 12.1 | **Code splitting** | `code-splitting` | How-to | `import()` and loading code only when a feature is used. | `code-splitting-with-dynamic-import` | ✅ |
+| 12.2 | **Bundle size** | `bundle-size` | How-to | Tree shaking, minification, auditing dependencies, dropping legacy polyfills. | `tree-shaking-dead-code`, `build-time-minification`, `auditing-bundle-dependencies`, `removing-legacy-polyfills` | ✅ |
+| 12.3 | **Project: a faster café page** | `project-faster-cafe-page` | Project | Apply chapters 6–12 to the café page, then measure again and compare with lesson 5.4. | `fixing-core-vitals-in-practice`, `fixing-the-critical-path-in-practice` | ✅ |
 
 ## Track 3: Delivery and scale (advanced)
 
